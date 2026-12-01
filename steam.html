@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>steam — NYX</title>
+<meta name="description" content="Modul Steam satu berkas: cari game, harga region, diskon, pemantau harga, pasar skin, pemain online. Tanpa API key, tanpa dependency.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0a0f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23e3a455' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0b0a0f;
+    --panel:#131118;
+    --panel2:#191721;
+    --line:#2a2634;
+    --fg:#efeae2;
+    --muted:#9c93a8;
+    --amber:#e3a455;
+    --amber-dim:#6f5330;
+    --teal:#79a8a0;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;color-scheme:dark;background:#0b0a0f}
+  body{
+    margin:0;background:var(--ink);color:var(--fg);font:16.5px/1.7 var(--sans);
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(1100px 520px at 15% -10%,rgba(227,164,85,.055),transparent 70%);
+  }
+  a{color:var(--amber);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+  /* ---------- header ---------- */
+  header{padding:64px 0 40px}
+  .brand{display:flex;align-items:baseline;gap:14px;margin-bottom:30px}
+  .brand .glyph{
+    font:600 22px/1 var(--serif);color:var(--amber);
+    border-bottom:2px solid var(--amber-dim);padding-bottom:2px;letter-spacing:.02em;
+  }
+  .brand b{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  h1{
+    font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+    font-size:clamp(30px,6.4vw,50px);line-height:1.08;margin:0 0 20px;
+  }
+  h1 em{font-style:italic;color:var(--amber)}
+  .lead{max-width:56ch;color:var(--muted);margin:0 0 22px;font-size:17px}
+  .lead b{color:var(--fg);font-weight:600}
+
+  /* tanda sebaris, bukan chip-warna */
+  .marks{display:flex;flex-wrap:wrap;gap:0;margin:0 0 26px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .marks span{padding:0 12px;border-left:1px solid var(--line)}
+  .marks span:first-child{padding-left:0;border-left:0}
+
+  .toc{font-family:var(--mono);font-size:12px;margin:0 0 18px}
+  .toc a{color:var(--muted);margin-right:14px}
+  .toc a:hover{color:var(--amber);text-decoration:none}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    font-family:var(--mono);font-size:12.5px;padding:9px 15px;border:1px solid var(--line);
+    color:var(--fg);background:var(--panel);border-radius:2px;transition:border-color .25s,color .25s,background .25s;
+  }
+  .btn:hover{border-color:var(--amber-dim);color:var(--amber);text-decoration:none;background:var(--panel2)}
+  .btn.solid{border-color:var(--amber-dim);color:var(--amber)}
+
+  /* ---------- section ---------- */
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  h2{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--amber);font-weight:500;margin:0 0 22px;position:relative;padding-bottom:10px;
+  }
+  h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--amber-dim);transition:width .8s ease}
+  section.in h2::after{width:52px}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:0}
+  .tab{
+    font-family:var(--mono);font-size:12px;background:none;border:0;border-bottom:2px solid transparent;
+    color:var(--muted);padding:10px 16px;cursor:pointer;transition:color .2s,border-color .2s;
+  }
+  .tab:first-child{padding-left:0}
+  .tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--amber)}
+  .pane{position:relative}
+  .pane pre{display:none}
+  .pane pre.on{display:block;animation:fade .28s ease both}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  .codebox{position:relative;background:#100e16;border:1px solid var(--line);border-top:0;padding:18px 52px 18px 18px;overflow:auto}
+  .codebox pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.8;white-space:pre;color:#dcd4c9}
+  .pp{color:var(--amber)}
+  .copy{
+    position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:10.5px;
+    background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:5px 9px;cursor:pointer;border-radius:2px;
+    transition:color .2s,border-color .2s;
+  }
+  .copy:hover{color:var(--amber);border-color:var(--amber-dim)}
+  .copy.done{color:var(--teal);border-color:#2f4a46}
+
+  .note{border-left:1px solid var(--amber-dim);padding:2px 0 2px 16px;color:var(--muted);font-size:14.5px;margin:20px 0 0;max-width:60ch}
+  .note code{font-family:var(--mono);font-size:12.5px;color:#d9cfbf}
+
+  /* ---------- fitur: daftar, bukan grid kartu ---------- */
+  .fitur{margin:0;padding:0;list-style:none;display:grid;gap:0}
+  .fitur li{
+    display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .fitur li:first-child{border-top:1px solid var(--line)}
+  .fitur .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);padding-top:3px}
+  .fitur p{margin:0;color:var(--muted);font-size:15px}
+  .fitur p b{color:var(--fg);font-weight:600}
+
+  /* ---------- tabel perintah ---------- */
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  td code{font-family:var(--mono);font-size:13px;color:var(--amber)}
+  td:last-child{color:var(--muted)}
+
+  /* ---------- kode ---------- */
+  .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+  .stats{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:0 0 10px}
+  .kodewrap{position:relative}
+  .mini{
+    position:absolute;top:8px;right:8px;z-index:2;font-family:var(--mono);font-size:10.5px;
+    background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:4px 9px;cursor:pointer;border-radius:2px;
+  }
+  .mini:hover{color:var(--amber);border-color:var(--amber-dim)}
+  .mini.done{color:var(--teal);border-color:#2f4a46}
+  pre.full{
+    margin:0;background:#100e16;border:1px solid var(--line);padding:16px;max-height:540px;overflow:auto;
+    font-family:var(--mono);font-size:11.5px;line-height:1.7;color:#dcd4c9;
+  }
+  .src-links{font-family:var(--mono);font-size:12px;color:var(--muted);margin:10px 0 0}
+  .src-links a{margin-right:6px}
+
+  /* syntax (dihangatkan, tetap terbaca) */
+  .tk-c{color:#6d7a68;font-style:italic}
+  .tk-s{color:#d6a56b}
+  .tk-n{color:#a9bb92}
+  .tk-k{color:#b48bc9}
+  .tk-l{color:#7fb0c4}
+  .tk-f{color:#e6cd94}
+  .tk-t{color:#7fb3aa}
+  .tk-p{color:var(--amber);font-weight:600}
+  .tk-fl{color:#9ec6d8}
+
+  /* ---------- catatan ---------- */
+  .letter p{max-width:62ch;color:var(--muted);margin:0 0 14px}
+  .letter p:last-child{margin-bottom:0}
+  .letter b{color:var(--fg);font-weight:600}
+
+  footer{padding:34px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:baseline}
+  footer .sig{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:15px}
+
+  /* ---------- animasi ---------- */
+  .rise{animation:rise .6s cubic-bezier(.22,.7,.24,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  header .brand{animation-delay:.02s} header h1{animation-delay:.08s}
+  header .lead{animation-delay:.16s} header .marks{animation-delay:.22s}
+  header .toc{animation-delay:.28s} header .actions{animation-delay:.32s}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.7,.24,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .rise,.reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+    h2::after{transition:none;width:52px}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:640px){
+    header{padding-top:44px}
+    .fitur li{grid-template-columns:1fr;gap:6px}
+    .codebox pre{font-size:12px}
+    .copy{position:static;display:inline-block;margin-bottom:10px}
+    .codebox{padding:14px}
+    pre.full{font-size:11px;max-height:none}
+    .mini{position:static;display:inline-block;margin-bottom:8px}
+  }
+
+  /* scrollbar gelap, warna tema */
+  *{scrollbar-width:thin;scrollbar-color:#2f2a3a #100e16}
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-track{background:#100e16}
+  ::-webkit-scrollbar-thumb{background:#2f2a3a;border-radius:6px;border:3px solid #100e16;min-height:36px}
+  ::-webkit-scrollbar-thumb:hover{background:#463f55}
+  ::-webkit-scrollbar-thumb:active{background:#e3a455}
+  ::-webkit-scrollbar-corner{background:#100e16}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand rise">
+      <span class="glyph">S</span>
+      <b>steam</b>
+      <span style="font-family:var(--mono);font-size:12px;color:var(--muted)"><a href="./">&larr; semua proyek</a></span>
+    </div>
+
+    <h1 class="rise">Harga Steam, diskon,<br><em>dan pasar skin dari terminal.</em></h1>
+
+    <p class="lead rise">
+      Modul untuk toko <b>Steam</b>. Cari game beserta harganya, bandingkan region,
+      pantau diskon, baca pasar item, dan lihat jumlah pemain online. Satu berkas,
+      nol dependency, tanpa API key.
+    </p>
+
+    <div class="marks rise">
+      <span>MIT</span><span>Node 18+</span><span>33 KB</span><span>tanpa npm</span><span>tanpa API key</span>
+    </div>
+
+    <p class="toc rise"><a href="#pasang">pasang</a><a href="#perintah">perintah</a><a href="#contoh">contoh</a><a href="#kode">kode</a><a href="#catatan">catatan</a></p>
+
+    <div class="actions rise">
+      <a class="btn solid" href="https://github.com/Akwds01/nyx-project">GitHub</a>
+      <a class="btn" href="#kode">kode sumber</a>
+      <a class="btn" href="./bima.html">modul Tri/IOH &rarr;</a>
+      <a class="btn" href="./mytelkomsel.html">modul Telkomsel &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<section id="pasang">
+  <div class="wrap reveal">
+    <h2>Pasang</h2>
+
+    <div class="pane codebox" style="margin-top:8px">
+      <button class="copy" data-copy="single">salin</button>
+      <pre class="on" data-pane="single"><span class="pp">$</span> curl -fsSL https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-steam.mjs -o nyx-steam.mjs
+<span class="pp">$</span> node nyx-steam.mjs diskon --maks 5
+<span class="pp">$</span> node nyx-steam.mjs cari hades
+<span class="pp">$</span> node nyx-steam.mjs pantau 1145360 --target 50000</pre>
+    </div>
+
+    <p class="note">
+      Satu berkas, langsung jalan. Tidak ada <code>npm install</code>, tidak ada kunci API.
+      Riwayat harga disimpan di <code>~/.nyx/steam-watch.json</code> dengan mode 600.
+    </p>
+  </div>
+</section>
+
+<section id="perintah">
+  <div class="wrap reveal">
+    <h2>Perintah</h2>
+
+    <div class="tabel">
+      <table>
+        <thead><tr><th>Perintah</th><th>Kegunaan</th></tr></thead>
+        <tbody>
+          <tr><td><code>cari &lt;kata&gt;</code></td><td>cari aplikasi di toko, harga langsung ikut</td></tr>
+          <tr><td><code>info &lt;appid&gt;</code></td><td>harga, genre, platform, Metacritic, jumlah DLC</td></tr>
+          <tr><td><code>diskon</code></td><td>sedang diskon, urut persentase</td></tr>
+          <tr><td><code>terlaris</code> · <code>baru</code> · <code>segera</code></td><td>tiga daftar toko sesuai region</td></tr>
+          <tr><td><code>pantau &lt;appid&gt;</code></td><td>catat harga; <code>--target</code> untuk batas</td></tr>
+          <tr><td><code>daftar</code> · <code>hapus</code></td><td>kelola pantauan</td></tr>
+          <tr><td><code>pemain &lt;appid&gt;</code></td><td>jumlah pemain online saat ini</td></tr>
+          <tr><td><code>pasar &lt;appid&gt; &lt;item&gt;</code></td><td>harga item Community Market</td></tr>
+          <tr><td><code>profil &lt;nama|id&gt;</code></td><td>profil publik tanpa login</td></tr>
+          <tr><td><code>berita &lt;appid&gt;</code></td><td>kabar terbaru dari game</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      Flag umum: <code>--json</code> untuk keluaran mentah, <code>--cc=id|us|sg</code> untuk region harga.
+      Kalau <code>--target</code> belum tercapai, <code>pantau</code> keluar dengan kode 1 — praktis untuk cron.
+    </p>
+  </div>
+</section>
+
+<section id="contoh">
+  <div class="wrap reveal">
+    <h2>Contoh keluaran</h2>
+
+    <p class="note">Diambil dari respons asli Steam, region Indonesia.</p>
+
+    <div class="pane codebox">
+      <pre class="on">$ node nyx-steam.mjs cari hades
+ 1145350  Hades II                  Rp172.199 (30% dari Rp245.999)
+ 1145360  Hades                     Rp51.749 (75% dari Rp206.999)
+
+$ node nyx-steam.mjs pemain 730
+ Pemain online · Counter-Strike 2
+ 955.011 orang sedang bermain
+
+$ node nyx-steam.mjs pasar 730 "AK-47 | Redline (Field-Tested)"
+ Terendah  $26.69 · Median $26.07 · Terjual 64 / 24 jam</pre>
+    </div>
+
+    <p class="note">
+      Harga dari Steam dikirim dalam satuan minor (sen), jadi <code>59900000</code> berarti
+      Rp599.000. Formatter menangani konversi itu, termasuk pemisah ribuan gaya Indonesia.
+    </p>
+  </div>
+</section>
+
+<section id="kode">
+  <div class="wrap reveal">
+    <h2>Kode sumber</h2>
+
+    <span class="lbl">nyx-steam.mjs · modul Steam utuh, tanpa kode operator</span>
+    <p class="stats" id="steam-code-stats">memuat kode…</p>
+    <div class="kodewrap">
+      <button class="mini" data-copy-pre="steam-code">salin semua</button>
+      <pre class="full" id="steam-code" data-src="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-steam.mjs" data-stats="steam-code-stats">// memuat…</pre>
+    </div>
+    <p class="src-links">
+      <a href="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-steam.mjs" download>unduh nyx-steam.mjs (33 KB)</a>
+      <a href="https://github.com/Akwds01/nyx-project/blob/main/lib/steam.mjs">client API</a>
+      <a href="https://github.com/Akwds01/nyx-project/blob/main/cli-steam.mjs">sumber CLI</a>
+    </p>
+  </div>
+</section>
+
+<section id="catatan">
+  <div class="wrap reveal">
+    <h2>Catatan</h2>
+
+    <div class="letter">
+      <p>
+        Semua data di sini berasal dari endpoint publik Steam: <b>appdetails</b>,
+        <b>storesearch</b>, <b>featuredcategories</b>, <b>ISteamNews</b>,
+        <b>GetNumberOfCurrentPlayers</b>, dan <b>market/priceoverview</b>. Tidak ada
+        login, tidak ada key, tidak ada cookie.
+      </p>
+      <p>
+        Yang <b>tidak</b> bisa tanpa key: daftar game di akun, wishlist, dan pencapaian.
+        Steam mensyaratkan akun memiliki game berbayar sebelum boleh mendaftarkan API key,
+        dan halaman komunitas untuk data itu sudah menuntut login.
+      </p>
+      <p>
+        Riwayat harga dibangun sendiri karena Steam tidak menyediakan endpoint historis.
+        Setiap pemanggilan <code>pantau</code> menambah satu titik, maksimal 180 per appid,
+        lengkap dengan harga terendah yang pernah terlihat.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span class="sig">Akwila Dimas</span>
+      <span>
+        <a href="./">proyek</a> ·
+        <a href="./kode.html">kode sumber</a> ·
+        <a href="https://github.com/Akwds01">GitHub</a> ·
+        <a href="https://t.me/nyx_projectss">Telegram</a> ·
+        <a href="https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y">WhatsApp</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* tabs + copy */
+(function(){
+  var tabs = document.querySelectorAll('.tab');
+  var panes = document.querySelectorAll('.pane pre[data-pane]');
+  var copyBtn = document.querySelector('.copy');
+  function show(name){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.pane === name)); });
+    panes.forEach(function(p){ p.classList.toggle('on', p.dataset.pane === name); });
+    copyBtn.dataset.copy = name;
+    copyBtn.textContent = 'salin';
+    copyBtn.classList.remove('done');
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.pane); }); });
+  copyBtn.addEventListener('click', function(){
+    var pane = document.querySelector('.pane pre[data-pane="' + copyBtn.dataset.copy + '"]');
+    var text = pane.innerText.split('\n').map(function(l){ return l.replace(/^\s*[$>]\s*/, ''); }).join('\n');
+    function done(){ copyBtn.textContent = 'tersalin'; copyBtn.classList.add('done'); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
+    function fb(){
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  });
+})();
+
+/* reveal on scroll */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function(e){ e.classList.add('in'); });
+    document.querySelectorAll('section').forEach(function(s){ s.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.16, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(e){ io.observe(e); });
+  document.querySelectorAll('section').forEach(function(s){ io.observe(s); });
+})();
+
+/* muat kode utuh + sorot warna */
+(function(){
+  var KW = 'as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|finally|for|from|get|if|import|in|instanceof|let|new|of|return|set|static|switch|throw|try|typeof|var|void|while|yield';
+  var LIT = 'true|false|null|undefined|this|NaN|Infinity';
+  var re = new RegExp('(\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*)|(`(?:\\\\.|[^`\\\\])*`|"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\')|(\\b0[xX][0-9a-fA-F]+\\b|\\b\\d[\\d_]*\\.?[\\d_]*(?:[eE][+-]?\\d+)?\\b)|\\b(' + KW + ')\\b|\\b(' + LIT + ')\\b|\\b([A-Za-z_$][\\w$]*)(?=\\s*\\()|\\b([A-Z][A-Za-z0-9_]*)\\b','g');
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function hl(src){
+    var out = '', last = 0, m; re.lastIndex = 0;
+    while ((m = re.exec(src)) !== null) {
+      if (m.index > last) out += esc(src.slice(last, m.index));
+      var cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : m[4] ? 'k' : m[5] ? 'l' : m[6] ? 'f' : 't';
+      out += '<span class="tk-' + cls + '">' + esc(m[0]) + '</span>';
+      last = m.index + m[0].length;
+    }
+    return out + esc(src.slice(last));
+  }
+  function muat(pre){
+    var stats = document.getElementById(pre.dataset.stats || '');
+    fetch(pre.dataset.src, { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function(t){
+        pre.dataset.plain = t;
+        pre.innerHTML = hl(t);
+        if (stats) stats.textContent = t.split('\n').length + ' baris · ' + (t.length / 1024).toFixed(1) + ' KB · utuh, tanpa dipotong';
+      })
+      .catch(function(){
+        pre.textContent = '// gagal memuat kode di sini.\n// pakai tautan unduh di bawah atau buka GitHub.';
+        if (stats) stats.textContent = 'kode tidak dapat dimuat';
+      });
+  }
+  document.querySelectorAll('pre[data-src]').forEach(muat);
+  document.querySelectorAll('[data-copy-pre]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = document.getElementById(b.dataset.copyPre) || document.querySelector('pre[data-src]');
+      var text = pre.dataset.plain || pre.textContent;
+      function done(){ b.textContent = 'tersalin'; b.classList.add('done'); setTimeout(function(){ b.textContent = 'salin semua'; b.classList.remove('done'); }, 2200); }
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
+      function fb(){
+        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
