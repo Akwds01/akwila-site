@@ -10,7 +10,7 @@
 <style>
   :root{
     --bg:#0b0e10; --panel:#12161a; --panel-2:#161b20; --line:#242c33;
-    --fg:#e6edf3; --muted:#8b98a5; --accent:#7ce38f; --accent-dim:#2f6b3d; --warn:#e8c468;
+    --fg:#e6edf3; --muted:#8b98a5; --accent:#7ce38f; --accent-dim:#2f6b3d;
     --mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
@@ -18,41 +18,44 @@
        font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
-  header{padding:56px 0 34px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 30px}
   .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
   .mark{width:36px;height:36px;border:1px solid var(--accent-dim);border-radius:9px;display:grid;place-items:center;
         font-family:var(--mono);font-weight:700;color:var(--accent);background:linear-gradient(160deg,#132018,#0e1418)}
   .brand b{font-family:var(--mono);letter-spacing:.12em;font-size:13px;text-transform:uppercase}
   .brand span{color:var(--muted);font-size:13px}
-  h1{font-size:clamp(22px,4.5vw,30px);line-height:1.35;margin:0 0 14px;font-weight:600;letter-spacing:-.2px}
-  .lead{color:var(--muted);max-width:58ch;margin:0 0 8px}
+  h1{font-size:clamp(21px,4.4vw,29px);line-height:1.4;margin:0 0 14px;font-weight:600;letter-spacing:-.2px}
+  .lead{color:var(--muted);max-width:58ch;margin:0}
   .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:18px}
   .meta span{color:var(--fg)}
   h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
      margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
   main{padding:8px 0 40px}
-  /* project row */
   .proj{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px;margin-bottom:16px;
-        display:grid;gap:16px;grid-template-columns:1fr 1fr;align-items:start}
+        display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
   .proj h3{margin:0 0 4px;font-size:17px}
-  .proj h3 a{color:var(--fg)}
-  .proj h3 a:hover{color:var(--accent);text-decoration:none}
-  .proj p{margin:0 0 12px;color:var(--muted);font-size:14.5px;max-width:44ch}
+  .proj h3 a{color:var(--fg)} .proj h3 a:hover{color:var(--accent);text-decoration:none}
+  .proj p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
   .chip{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid var(--accent-dim);
         border-radius:5px;padding:2px 6px;margin-right:6px}
   .chip.dim{color:var(--muted);border-color:var(--line)}
-  pre.snip{margin:0;background:#0d1114;border:1px solid var(--line);border-radius:9px;padding:12px 13px;
-           font-family:var(--mono);font-size:12px;line-height:1.65;color:#cfe8d4;overflow:auto}
+  .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+       color:var(--muted);display:block;margin:0 0 6px}
+  pre.snip{margin:0;background:#0d1114;border:1px solid var(--line);border-radius:9px;padding:11px 12px;
+           font-family:var(--mono);font-size:11.5px;line-height:1.62;color:#cfe8d4;overflow:auto;max-height:220px}
+  pre.snip + .lbl{margin-top:12px}
   pre.snip .c{color:#6f7d8a}
   pre.snip .p{color:var(--accent)}
+  pre.snip .k{color:#8fc8ff}
+  pre.snip .s{color:#e8c468}
   .more{font-size:13.5px;font-family:var(--mono)}
   footer{padding:26px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
   footer .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
-  @media (max-width:640px){
+  @media (max-width:700px){
     .proj{grid-template-columns:1fr;padding:18px}
     header{padding-top:38px}
-    h1{font-size:22px}
+    pre.snip{max-height:none;font-size:11px}
   }
 </style>
 </head>
@@ -85,11 +88,25 @@
         <span class="chip">aktif</span><span class="chip dim">MIT</span><span class="chip dim">v1.0.0</span>
         <p style="margin-top:12px"><a class="more" href="./nyx-project.html">detail &rarr;</a></p>
       </div>
-      <pre class="snip"><span class="c"># Linux / macOS</span>
+      <div>
+        <span class="lbl">pakai</span>
+        <pre class="snip"><span class="c"># Linux / macOS</span>
 <span class="p">$</span> curl -fsSL .../install.sh | bash
 <span class="p">$</span> nyx login 08xxxxxxxxxx
 <span class="p">$</span> nyx paket 2383
 <span class="p">$</span> nyx beli 2657</pre>
+        <span class="lbl">kode · lib/bima.mjs</span>
+        <pre class="snip"><span class="k">async</span> buyQris(opts) {
+  <span class="k">const</span> body = <span class="k">this</span>.qrisBodyPlain(opts);
+  <span class="k">const</span> j = <span class="k">await</span> <span class="k">this</span>.post(ENDPOINTS.initiatePayment,
+    encryptGcm(JSON.stringify(body)));
+  <span class="k">const</span> d = j.data?.SendPaymentResp ?? j.data;
+  <span class="k">if</span> (!d?.actionData) <span class="k">throw new</span> BimaError(<span class="s">'Tanpa payload QRIS'</span>);
+  <span class="k">return</span> { transid: d.uniqueTransactionCode,
+           amount: d.amount,
+           imageUrl: qrisImageUrl(d.actionData) };
+}</pre>
+      </div>
     </article>
 
     <article class="proj">
@@ -99,11 +116,27 @@
         <span class="chip">aktif</span><span class="chip dim">MIT</span><span class="chip dim">Baileys</span>
         <p style="margin-top:12px"><a class="more" href="https://github.com/Akwds01/wa-audiosticker">repo &rarr;</a></p>
       </div>
-      <pre class="snip"><span class="c"># kirim ke bot</span>
+      <div>
+        <span class="lbl">pakai</span>
+        <pre class="snip"><span class="c"># kirim ke bot</span>
 <span class="p">&gt;</span> .as &lt;url-video&gt;
-<span class="p">&gt;</span> .as  (balas audio/video)
+<span class="p">&gt;</span> .as   (balas audio/video)
 
-<span class="c"># hasil: stiker .webp + audio</span></pre>
+<span class="c"># hasil: stiker .webp bersuara</span></pre>
+        <span class="lbl">kode · features/audiosticker-native.js</span>
+        <pre class="snip"><span class="k">async function</span> addExif(webpBuf) {
+  <span class="k">try</span> {
+    <span class="k">const</span> img = <span class="k">new</span> webpmux.Image();
+    <span class="k">await</span> img.load(webpBuf);
+    <span class="k">const</span> st = getSticker();
+    <span class="k">const</span> json = { <span class="s">"sticker-pack-name"</span>: st.pack,
+                  <span class="s">"sticker-pack-publisher"</span>: st.author };
+    <span class="c">// 22 byte header EXIF + payload JSON</span>
+    img.exif = Buffer.concat([exifAttr, jsonBuf]);
+    <span class="k">return await</span> img.save(<span class="k">null</span>);
+  } <span class="k">catch</span> { <span class="k">return</span> webpBuf; }
+}</pre>
+      </div>
     </article>
 
     <article class="proj">
@@ -113,25 +146,49 @@
         <span class="chip">aktif</span><span class="chip dim">MIT</span><span class="chip dim">Node</span>
         <p style="margin-top:12px"><a class="more" href="https://github.com/Akwds01/xcpt-bot">repo &rarr;</a></p>
       </div>
-      <pre class="snip"><span class="p">$</span> git clone .../xcpt-bot
+      <div>
+        <span class="lbl">pakai</span>
+        <pre class="snip"><span class="p">$</span> git clone .../xcpt-bot
 <span class="p">$</span> npm install
 <span class="p">$</span> node main.js
 
 <span class="c"># plugin baru: plugins/nama.js</span></pre>
+        <span class="lbl">kode · main.js</span>
+        <pre class="snip"><span class="k">async function</span> loadingPlugin() {
+  <span class="k">const</span> { default: PluginLoader } = <span class="k">await</span> <span class="k">import</span>(
+    `file://${process.cwd()}/lib/loader.js`
+  );
+  global.pg = <span class="k">new</span> PluginLoader(process.cwd() + <span class="s">"/plugins"</span>);
+  <span class="k">await</span> pg.load();
+  <span class="k">await</span> pg.watch();      <span class="c">// hot reload</span>
+  global.plugins = pg.plugins;
+}</pre>
+      </div>
     </article>
 
     <article class="proj">
       <div>
         <h3>NYX bot</h3>
-        <p>Bot WhatsApp pribadi: stiker bersuara, unduh media, kartu menu interaktif. Repo privat, isinya konfigurasi nomor sendiri.</p>
+        <p>Bot WhatsApp pribadi: stiker bersuara, unduh media, kartu menu interaktif. Repo privat karena berisi konfigurasi nomor sendiri.</p>
         <span class="chip dim">privat</span><span class="chip dim">internal</span>
         <p style="margin-top:12px;color:var(--muted);font-size:13px">Tidak dipublikasikan.</p>
       </div>
-      <pre class="snip"><span class="c"># struktur</span>
-plugins/
-  sticker/   <span class="c">6 plugin stiker</span>
-  ytdl/      <span class="c">unduh video</span>
-  menuxcpt/  <span class="c">kartu menu</span></pre>
+      <div>
+        <span class="lbl">pakai</span>
+        <pre class="snip"><span class="p">&gt;</span> .brat halo dunia
+<span class="p">&gt;</span> .menuxcpt
+<span class="p">&gt;</span> .dl &lt;url&gt;</pre>
+        <span class="lbl">kode · plugins/sticker/brat.js</span>
+        <pre class="snip"><span class="k">import</span> bu <span class="k">from</span> <span class="s">"../../lib/sticker.js"</span>;
+<span class="k">import</span> { getSticker } <span class="k">from</span> <span class="s">".../sticker-settings.js"</span>;
+
+<span class="k">async function</span> fetchMedia(url) {
+  <span class="k">const</span> res = <span class="k">await</span> axios.get(url, {
+    responseType: <span class="s">"arraybuffer"</span>,
+  });
+  <span class="k">return</span> Buffer.from(res.data);
+}</pre>
+      </div>
     </article>
   </div>
 </main>
