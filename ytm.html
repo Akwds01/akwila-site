@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ytm — NYX</title>
+<meta name="description" content="YouTube Music lewat terminal. Pencarian lagu berikut artis, album, dan jumlah pemutaran; tangga harian; detail satu lagu. Metadata dan tautan saja, ta">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23c8f24e' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+<script defer src="/assets/site.js"></script>
+</head>
+<body>
+<div class="nav"><div class="mx-auto max-w-6xl px-5 nav-in">
+  <a class="mark" href="/"><span class="sig">N</span><b>nyx</b><span class="mono" style="color:var(--muted)">/ tk</span></a>
+  <nav class="flex items-center gap-5"><a class="lnk keep" href="/">proyek</a><a class="lnk" href="/bima.html">bima</a><a class="lnk" href="/mytelkomsel.html">telkomsel</a><a class="lnk" href="/steam.html">steam</a><a class="lnk" href="/epic.html">epic</a><a class="lnk" href="/ytm.html" style=color:var(--acid)>ytm</a><a class="lnk" href="/kode.html">kode</a><a class="lnk mono" href="https://github.com/Akwds01/nyx-project">github ↗</a></nav>
+</div></div>
+<header class="hero"><div class="mx-auto max-w-6xl px-5">
+  <div class="grid lg:grid-cols-12 gap-10 items-end">
+    <div class="lg:col-span-7">
+      <p class="kicker fade-up" data-delay="0">modul ytm · 377 baris · 13,9 KB</p>
+      <h1 class="fade-up" data-delay=".06">Cari lagu, <em>tanpa aplikasi</em>.</h1>
+      <p class="lede fade-up" data-delay=".12">YouTube Music lewat terminal. Pencarian lagu berikut artis, album, dan jumlah pemutaran; tangga harian; detail satu lagu. Metadata dan tautan saja, tanpa unduh.</p>
+      <div class="flex flex-wrap gap-3 fade-up" data-delay=".18"><a class="btn solid" href="#pasang">pasang<span class="arw">→</span></a><a class="btn" href="#kode">lihat kode<span class="arw">→</span></a></div>
+    </div>
+    <div class="lg:col-span-5 fade-up" data-delay=".1">
+      <div class="spec">
+        <div class="head"><span>spec</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="body"><div class="row"><span>sumber</span><span class="">youtubei/v1 · WEB_REMIX</span></div><div class="row"><span>kunci</span><span class="">dari halaman publik</span></div><div class="row"><span>login</span><span class="ok">tidak perlu</span></div><div class="row"><span>cache</span><span class="">6 jam</span></div><div class="row"><span>unduh</span><span class="">tidak ada</span></div><div class="row"><span>node</span><span class="">≥ 18</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+<main><section><div class="mx-auto max-w-6xl px-5 fade-up">
+  <div class="sec-head"><span class="sec-num">01</span><div><h2 class="sec-title">Pasang</h2><p class="sec-sub">Empat jalur. Kalau Node belum ada, pasang dulu lewat paket manager sistemmu atau termux.</p></div></div>
+  <div x-data="{ t: 'linux' }">
+  <div class="tabs" role="tablist"><button class="tab" role="tab" :aria-selected="t==='linux'" @click="t='linux'">linux / macos</button><button class="tab" role="tab" :aria-selected="t==='win'" @click="t='win'">windows</button><button class="tab" role="tab" :aria-selected="t==='termux'" @click="t='termux'">termux (android)</button><button class="tab" role="tab" :aria-selected="t==='manual'" @click="t='manual'">git clone</button></div>
+  <div class="panel"><pre id="inst-linux" x-show="t==='linux'" style="display:none"><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-ytm.mjs -o nyx-ytm.mjs
+<span class="p">$</span> node nyx-ytm.mjs --help</pre><pre id="inst-win" x-show="t==='win'" style="display:none"><span class="p">PS&gt;</span> irm https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-ytm.mjs -OutFile nyx-ytm.mjs
+<span class="p">PS&gt;</span> node nyx-ytm.mjs --help</pre><pre id="inst-termux" x-show="t==='termux'" style="display:none"><span class="p">$</span> pkg install -y nodejs
+<span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-ytm.mjs -o nyx-ytm.mjs
+<span class="p">$</span> node nyx-ytm.mjs --help</pre><pre id="inst-manual" x-show="t==='manual'" style="display:none"><span class="p">$</span> git clone https://github.com/Akwds01/nyx-project
+<span class="p">$</span> cd nyx-project
+<span class="p">$</span> node build-ytm.mjs
+<span class="p">$</span> node dist/nyx-ytm.mjs --help</pre>
+    <div class="hint"><span>Node 18+ · tanpa npm · tanpa admin</span><button class="copy-btn" :data-copy="'inst-' + t">salin</button></div>
+  </div>
+</div>
+
+</div></section>
+<section><div class="mx-auto max-w-6xl px-5 fade-up">
+  <div class="sec-head"><span class="sec-num">02</span><div><h2 class="sec-title">Perintah</h2></div></div>
+  <div class="cmds stagger"><div class="cmd"><code>cari &lt;kata&gt;</code><span>Pencarian lagu: judul, artis, album, pemutaran</span></div><div class="cmd"><code>tangga</code><span>Tangga lagu dari halaman charts</span></div><div class="cmd"><code>lagu &lt;videoId&gt;</code><span>Detail satu lagu beserta tautan</span></div><div class="cmd"><code>--json</code><span>Keluaran mentah</span></div><div class="cmd"><code>--maks N</code><span>Batas jumlah hasil, bawaan 10</span></div></div>
+</div></section>
+<section><div class="mx-auto max-w-6xl px-5 fade-up">
+  <div class="sec-head"><span class="sec-num">03</span><div><h2 class="sec-title">Contoh keluaran</h2><p class="sec-sub">Diambil dari respons server sungguhan, bukan contoh karangan.</p></div></div>
+  <div class="code-wrap" style="margin-bottom:14px">
+  <div class="code-bar"><span>terminal · keluaran asli</span><button class="copy-btn" data-copy="self">salin</button></div>
+  <div class="code-scroll"><pre><span class="p">$</span> node nyx-ytm.mjs cari "frieren opening" --maks 2
+ 1. 勇者
+    YOASOBI · THE BOOK 3 · 373 jt pemutaran
+    music.youtube.com/watch?v=M4-XU0a2hf0
+ 2. 晴る - Sunny
+    Yorushika · second person · 236 jt pemutaran
+
+<span class="p">$</span> node nyx-ytm.mjs lagu M4-XU0a2hf0
+ Artis   YOASOBI
+ Durasi  3.15
+ Tautan  music.youtube.com/watch?v=M4-XU0a2hf0
+
+<span class="p">$</span> node nyx-ytm.mjs tangga
+ Tangga lagu video
+   Trending 20 · Video Musik Teratas Harian
+ Artis teratas
+   The Weeknd · 40,4 jt subscriber</pre></div>
+</div>
+
+</div></section>
+<section><div class="mx-auto max-w-6xl px-5 fade-up">
+  <div class="sec-head"><span class="sec-num">04</span><div><h2 class="sec-title">Kode sumber</h2></div></div>
+  <div class="code-wrap">
+  <div class="code-bar"><span>nyx-ytm</span><span class="mono" data-stats style="color:var(--muted)">memuat…</span>
+    <button class="copy-btn" data-copy="nyx-ytm-pre">salin semua</button></div>
+  <div class="code-scroll"><pre id="nyx-ytm-pre" data-src="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-ytm.mjs"></pre></div>
+</div>
+<p class="sec-sub" style="margin-top:12px"><a href="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-ytm.mjs" download style="color:var(--acid)">unduh nyx-ytm.mjs</a> · <a href="https://github.com/Akwds01/nyx-project" style="color:var(--acid)">repo</a></p>
+
+</div></section>
+<section><div class="mx-auto max-w-6xl px-5 fade-up">
+  <div class="sec-head"><span class="sec-num">05</span><div><h2 class="sec-title">Catatan</h2></div></div>
+  <div class="notes"><p>Halaman <code>music.youtube.com</code> membawa <code>INNERTUBE_API_KEY</code> dan <code>clientVersion</code> di HTML-nya. Keduanya dipakai memanggil <code>youtubei/v1</code> dengan <code>clientName: WEB_REMIX</code>, endpoint yang sama dengan web.</p><p>Kunci bisa berputar kapan saja. Kalau permintaan dibalas 400 atau 403, modul mengambil kunci baru lalu mengulang sekali. Hasilnya disimpan 6 jam di <code>~/.nyx/ytm-config.json</code> dengan mode 600.</p><p>Tangga lagu mengikuti <b>wilayah koneksi</b>, bukan negara yang diminta. Dari server Hong Kong yang keluar tangga Hong Kong; dari jaringan Indonesia yang keluar tangga Indonesia. Kolom <code>gl</code> di konteks tidak mengubah ini.</p><p>Tidak ada pengunduhan audio. Modul berhenti di metadata dan tautan ke halaman lagunya.</p></div>
+</div></section>
+</main><footer><div class="mx-auto max-w-6xl px-5">
+  <div class="foot">
+    <span class="serif" style="font-size:17px;color:var(--paper)">Akwila Dimas</span>
+    <span class="flex flex-wrap gap-5">
+      <a href="/">proyek</a><a href="/kode.html">berkas</a>
+      <a href="https://github.com/Akwds01">github</a>
+      <a href="https://t.me/nyx_projectss">telegram</a>
+      <a href="https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y">whatsapp</a>
+    </span>
+    <span class="mono">MIT · 2026</span>
+  </div>
+</div></footer>
+</body></html>
