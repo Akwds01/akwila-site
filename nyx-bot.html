@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nyx-bot — akwila.my.id</title>
+<meta name="description" content="Kirim audio atau video ke bot, hasilnya stiker .webp dengan suara asli. Ikon speaker dan waveform muncul di WhatsApp. Ada jalur cadangan kalau pengunduh utama kena limit.">
+<meta name="theme-color" content="#0b0e10">
+<style>
+  :root{--bg:#0b0e10;--panel:#12161a;--line:#242c33;--fg:#e6edf3;--muted:#8b98a5;
+        --accent:#7ce38f;--accent-dim:#2f6b3d;
+        --mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{padding:46px 0 26px}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .mark{width:36px;height:36px;border:1px solid var(--accent-dim);border-radius:9px;display:grid;place-items:center;
+        font-family:var(--mono);font-weight:700;color:var(--accent)}
+  .brand b{font-family:var(--mono);letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+  .brand span{color:var(--muted);font-size:13px}
+  h1{font-size:clamp(22px,4.6vw,30px);margin:0 0 12px;font-weight:600}
+  .lead{color:var(--muted);max-width:60ch;margin:0}
+  .badges{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid var(--accent-dim);border-radius:5px;padding:2px 7px}
+  .chip.dim{color:var(--muted);border-color:var(--line)}
+  h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+     margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  section{padding:30px 0}
+  .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+  pre.snip{margin:0;background:#0d1114;border:1px solid var(--line);border-radius:9px;padding:13px 14px;
+           font-family:var(--mono);font-size:12px;line-height:1.65;color:#cfe8d4;overflow:auto}
+  pre.snip .c{color:#6f7d8a} pre.snip .k{color:#8fc8ff} pre.snip .s{color:#e8c468} pre.snip .p{color:var(--accent)}
+  .kodewrap{position:relative}
+  .kodewrap .mini{position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:10.5px;
+    padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:#161b20;color:var(--muted);cursor:pointer}
+  .kodewrap .mini.done{color:var(--accent);border-color:var(--accent-dim)}
+  pre.snip.full{max-height:520px;font-size:11px;line-height:1.55}
+  .kodewrap{position:relative}
+  .kodewrap .mini{position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:10.5px;
+    padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:#161b20;color:var(--muted);cursor:pointer;z-index:2}
+  .kodewrap .mini:hover{color:var(--fg);border-color:var(--accent-dim)}
+  .kodewrap .mini.done{color:var(--accent);border-color:var(--accent-dim)}
+  .stats{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .src-links{font-family:var(--mono);font-size:12px;color:var(--muted);margin:8px 0 0}
+
+  footer{padding:24px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  /* VS Code Dark+ */
+  .tk-c{color:#6A9955;font-style:italic}
+  .tk-s{color:#CE9178}
+  .tk-n{color:#B5CEA8}
+  .tk-k{color:#C586C0}
+  .tk-l{color:#569CD6}
+  .tk-f{color:#DCDCAA}
+  .tk-t{color:#4EC9B0}
+  .tk-p{color:#7ce38f;font-weight:600}
+  .tk-fl{color:#9CDCFE}
+
+  /* scrollbar gelap (Chromium/WebKit + Firefox) */
+  :root{color-scheme:dark}
+  *{scrollbar-width:thin;scrollbar-color:#2b3540 #0d1114}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#0d1114}
+  ::-webkit-scrollbar-thumb{background:#2b3540;border-radius:6px;border:2px solid #0d1114}
+  ::-webkit-scrollbar-thumb:hover{background:#3d4a58}
+  ::-webkit-scrollbar-corner{background:#0d1114}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">A</div>
+      <div><b>nyx-bot</b><br><span><a href="./">&larr; semua proyek</a></span></div>
+    </div>
+    <h1>Bot WhatsApp pribadi, dipakai harian.</h1>
+    <p class="lead">Isinya plugin-plugin yang saya pakai tiap hari: stiker, unduh media, kartu menu. Repo privat karena menyimpan konfigurasi nomor, tapi satu plugin contoh di bawah bisa dibaca utuh.</p>
+    <div class="badges"><span class="chip dim">privat</span><span class="chip dim">Baileys</span><span class="chip dim">Node 18+</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Pasang</h2>
+    <pre class="snip"><span class="c"># bot ini tidak dibagikan, tapi strukturnya begini</span>
+<span class="p">$</span> git clone &lt;repo-privat&gt; &amp;&amp; cd nyx
+<span class="p">$</span> npm install
+<span class="p">$</span> node main.js        <span class="c"># scan QR sekali</span>
+
+<span class="c"># perintah di WhatsApp</span>
+<span class="p">&gt;</span> .brat halo dunia
+<span class="p">&gt;</span> .menuxcpt
+<span class="p">&gt;</span> .dl &lt;url&gt;</pre>
+    <p class="src-links">Plugin di <code>plugins/</code> · butuh Node 18+ dan ffmpeg</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kode sumber</h2>
+    <span class="lbl">plugins/sticker/brat.js · file utuh</span>
+    <p class="stats" id="code-stats">memuat kode…</p>
+    <div class="kodewrap">
+      <button class="mini" data-copy-pre>salin semua</button>
+      <pre class="snip full" id="full-code" data-src="src/brat.js">// memuat…</pre>
+    </div>
+    <p class="src-links"><a href="./kode.html#brat-js">lihat di halaman kode</a> · <a href="src/brat.js" download>unduh file</a> ·
+      <a href="https://github.com/Akwds01" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</section>
+
+<footer><div class="wrap"><a href="./">Beranda</a> · <a href="./kode.html">Semua kode</a> · <a href="https://github.com/Akwds01">GitHub</a></div></footer>
+<script>
+(function(){
+  var pre = document.getElementById('full-code');
+  if (!pre) return;
+  var stats = document.getElementById('code-stats');
+  fetch(pre.dataset.src, {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+    .then(function(t){
+      if (window.__hl) { window.__hl(pre, t); } else { pre.textContent = t; }
+      var n = t.split('\n').length;
+      stats.textContent = n + ' baris · ' + (t.length/1024).toFixed(1) + ' KB · utuh, tanpa dipotong';
+    })
+    .catch(function(){
+      pre.textContent = '// gagal memuat kode di sini.\n// pakai tautan unduh di bawah atau buka versi GitHub.';
+      stats.textContent = 'kode tidak dapat dimuat';
+    });
+  document.querySelectorAll('[data-copy-pre]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var text = pre.textContent;
+      function done(){ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){ b.textContent='salin semua'; b.classList.remove('done'); },2000); }
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
+      function fb(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+        try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(ta); }
+    });
+  });
+})();
+</script>
+<script>
+/* highlighter ringan: VS Code Dark+ palette, tanpa library */
+(function(){
+  var KW = 'as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|finally|for|from|get|if|import|in|instanceof|let|new|of|return|set|static|switch|throw|try|typeof|var|void|while|yield';
+  var LIT = 'true|false|null|undefined|this|NaN|Infinity';
+  var re = new RegExp(
+    '(\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*)' +        // 1 komentar
+    '|(`(?:\\\\.|[^`\\\\])*`|"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\')' + // 2 string
+    '|(\\b0[xX][0-9a-fA-F]+\\b|\\b\\d[\\d_]*\\.?[\\d_]*(?:[eE][+-]?\\d+)?\\b)' + // 3 angka
+    '|\\b(' + KW + ')\\b' +                        // 4 keyword
+    '|\\b(' + LIT + ')\\b' +                       // 5 literal
+    '|\\b([A-Za-z_$][\\w$]*)(?=\\s*\\()' +         // 6 nama fungsi
+    '|\\b([A-Z][A-Za-z0-9_]*)\\b',                 // 7 kelas/konstanta
+    'g');
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  window.__hl = function(pre, text){
+    var src = (text === undefined) ? pre.textContent : text;
+    var isShell = /(^|\n)\s*[$>]\s/.test(src) && !/\b(function|const|let|import|export)\b/.test(src);
+    if (isShell) {
+      var html = src.split('\n').map(function(line){
+        var h = esc(line);
+        h = h.replace(/^(\s*)([$]|&gt;)/, '$1<span class="tk-p">$2</span>');
+        h = h.replace(/(^|\s)(#[^\n]*)$/, '$1<span class="tk-c">$2</span>');
+        h = h.replace(/(\s)(--?[A-Za-z][\w-]*)/g, '$1<span class="tk-fl">$2</span>');
+        return h;
+      }).join('\n');
+      pre.innerHTML = html;
+      pre.dataset.hl = '1';
+      return;
+    }
+    var out = '', last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(src)) !== null) {
+      if (m.index > last) out += esc(src.slice(last, m.index));
+      var cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : m[4] ? 'k' : m[5] ? 'l' : m[6] ? 'f' : 't';
+      out += '<span class="tk-' + cls + '">' + esc(m[0]) + '</span>';
+      last = m.index + m[0].length;
+    }
+    out += esc(src.slice(last));
+    pre.innerHTML = out;
+    pre.dataset.hl = '1';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('pre.code, pre.snip').forEach(function(p){
+      if (!p.dataset.hl && !p.dataset.src) window.__hl(p);
+    });
+  });
+})();
+</script>
+
+</body>
+</body>
+</html>

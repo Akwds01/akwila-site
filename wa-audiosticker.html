@@ -54,6 +54,8 @@
   .tk-l{color:#569CD6}
   .tk-f{color:#DCDCAA}
   .tk-t{color:#4EC9B0}
+  .tk-p{color:#7ce38f;font-weight:600}
+  .tk-fl{color:#9CDCFE}
 
   /* scrollbar gelap (Chromium/WebKit + Firefox) */
   :root{color-scheme:dark}
@@ -152,6 +154,19 @@
   function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   window.__hl = function(pre, text){
     var src = (text === undefined) ? pre.textContent : text;
+    var isShell = /(^|\n)\s*[$>]\s/.test(src) && !/\b(function|const|let|import|export)\b/.test(src);
+    if (isShell) {
+      var html = src.split('\n').map(function(line){
+        var h = esc(line);
+        h = h.replace(/^(\s*)([$]|&gt;)/, '$1<span class="tk-p">$2</span>');
+        h = h.replace(/(^|\s)(#[^\n]*)$/, '$1<span class="tk-c">$2</span>');
+        h = h.replace(/(\s)(--?[A-Za-z][\w-]*)/g, '$1<span class="tk-fl">$2</span>');
+        return h;
+      }).join('\n');
+      pre.innerHTML = html;
+      pre.dataset.hl = '1';
+      return;
+    }
     var out = '', last = 0, m;
     re.lastIndex = 0;
     while ((m = re.exec(src)) !== null) {
