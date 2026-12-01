@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kode sumber — akwila.my.id</title>
-<meta name="description" content="Kode sumber proyek: salin atau unduh langsung, tanpa potongan.">
+<title>kode sumber — nyx-project</title>
+<meta name="description" content="Kode sumber nyx-project: salin atau unduh utuh.">
 <meta name="theme-color" content="#0b0a0f">
 <style>
   :root{
@@ -192,12 +192,12 @@
 <header>
   <div class="wrap">
     <div class="brand rise">
-      <span class="glyph">A</span><b>kode sumber</b>
-      <span style="font-family:var(--mono);font-size:12px;color:var(--muted)"><a href="./">&larr; semua proyek</a></span>
+      <span class="glyph">N</span><b>kode sumber</b>
+      <span style="font-family:var(--mono);font-size:12px;color:var(--muted)"><a href="./nyx-project.html">&larr; nyx-project</a></span>
     </div>
-    <h1 class="rise">Kode utuh,<br><em>siap disalin.</em></h1>
-    <p class="lead rise">Enam file dari empat proyek. Tombol salin menaruh seluruh isi file ke clipboard, unduh menyimpan filenya. Lisensi MIT.</p>
-    <div class="marks rise"><span>6 file</span><span>MIT</span><span>tanpa potongan</span></div>
+    <h1 class="rise">Tiga file,<br><em>tanpa potongan.</em></h1>
+    <p class="lead rise">Seluruh isi nyx-project: bundel siap jalan, client API, dan parser perintah. Lisensi MIT.</p>
+    <div class="marks rise"><span>3 file</span><span>MIT</span><span>Node 18+</span></div>
   </div>
 </header>
 <main>
@@ -241,71 +241,32 @@
             </p>
           </div>
         </li>
-        <li class="proj reveal">
-          <span class="num">04</span>
-          <div>
-            <h3>audiosticker-native.js</h3>
-            <p class="desc">features/audiosticker-native.js</p>
-            <p class="meta"><i>wa-audiosticker</i><span class="sep">/</span>374 baris<span class="sep">/</span>11.9 KB</p>
-            <p class="src-links" style="margin-top:10px">
-              <button class="mini" data-copy="src/audiosticker-native.js" style="position:static;display:inline-block">salin</button>
-              <a href="src/audiosticker-native.js" download>unduh</a>
-            </p>
-          </div>
-        </li>
-        <li class="proj reveal">
-          <span class="num">05</span>
-          <div>
-            <h3>xcpt-main.js</h3>
-            <p class="desc">main.js · bootstrap bot</p>
-            <p class="meta"><i>xcpt-bot</i><span class="sep">/</span>738 baris<span class="sep">/</span>25.8 KB</p>
-            <p class="src-links" style="margin-top:10px">
-              <button class="mini" data-copy="src/xcpt-main.js" style="position:static;display:inline-block">salin</button>
-              <a href="src/xcpt-main.js" download>unduh</a>
-            </p>
-          </div>
-        </li>
-        <li class="proj reveal">
-          <span class="num">06</span>
-          <div>
-            <h3>brat.js</h3>
-            <p class="desc">plugins/sticker/brat.js</p>
-            <p class="meta"><i>nyx-bot</i><span class="sep">/</span>61 baris<span class="sep">/</span>2.3 KB</p>
-            <p class="src-links" style="margin-top:10px">
-              <button class="mini" data-copy="src/brat.js" style="position:static;display:inline-block">salin</button>
-              <a href="src/brat.js" download>unduh</a>
-            </p>
-          </div>
-        </li>
       </ul>
     </section>
   </div>
 </main>
 <footer>
   <div class="wrap row">
-    <div><span class="sig">akwila.my.id</span><br>MIT © 2026 Akwila Dimas</div>
-    <div><a href="./">beranda</a> · <a href="https://github.com/Akwds01">GitHub</a></div>
+    <div><span class="sig">nyx-project</span><br>MIT © 2026 Akwila Dimas</div>
+    <div><a href="./">beranda</a> · <a href="./nyx-project.html">proyek</a> · <a href="https://github.com/Akwds01/nyx-project">GitHub</a></div>
   </div>
 </footer>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click', async function(){
-    var url = b.dataset.copy;
+    var url=b.dataset.copy;
     try {
-      var r = await fetch(url, {cache:'no-store'});
-      if (!r.ok) throw new Error('HTTP '+r.status);
-      var t = await r.text();
+      var r=await fetch(url,{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status);
+      var t=await r.text();
       function done(){ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){ b.textContent='salin'; b.classList.remove('done'); },2200); }
       if (navigator.clipboard) { await navigator.clipboard.writeText(t); done(); }
-      else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
-        document.execCommand('copy'); document.body.removeChild(ta); done(); }
+      else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); }
     } catch(e) { b.textContent='gagal'; window.open(url,'_blank'); }
   });
 });
 (function(){
   var els=document.querySelectorAll('.reveal'), secs=document.querySelectorAll('section');
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
-    els.forEach(e=>e.classList.add('in')); secs.forEach(s=>s.classList.add('in')); return; }
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){ els.forEach(e=>e.classList.add('in')); secs.forEach(s=>s.classList.add('in')); return; }
   var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:0.14});
   els.forEach(e=>io.observe(e)); secs.forEach(s=>io.observe(s));
 })();
