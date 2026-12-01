@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ytm — NYX</title>
-<meta name="description" content="YouTube Music lewat terminal. Pencarian lagu berikut artis, album, dan jumlah pemutaran; tangga harian; detail satu lagu. Metadata dan tautan saja, ta">
+<meta name="description" content="YouTube Music lewat terminal. Lima filter pencarian, lirik, halaman artis dengan bio dan tujuh rak, album dengan tracklist, plus tangga harian. Metada">
 <meta name="theme-color" content="#08080a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23c8f24e' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,15 +26,15 @@
 <header class="hero"><div class="mx-auto max-w-6xl px-5">
   <div class="grid lg:grid-cols-12 gap-10 items-end">
     <div class="lg:col-span-7">
-      <p class="kicker fade-up" data-delay="0">modul ytm · 377 baris · 13,9 KB</p>
+      <p class="kicker fade-up" data-delay="0">modul ytm · 552 baris · 21,1 KB</p>
       <h1 class="fade-up" data-delay=".06">Cari lagu, <em>tanpa aplikasi</em>.</h1>
-      <p class="lede fade-up" data-delay=".12">YouTube Music lewat terminal. Pencarian lagu berikut artis, album, dan jumlah pemutaran; tangga harian; detail satu lagu. Metadata dan tautan saja, tanpa unduh.</p>
+      <p class="lede fade-up" data-delay=".12">YouTube Music lewat terminal. Lima filter pencarian, lirik, halaman artis dengan bio dan tujuh rak, album dengan tracklist, plus tangga harian. Metadata dan tautan saja, tanpa unduh.</p>
       <div class="flex flex-wrap gap-3 fade-up" data-delay=".18"><a class="btn solid" href="#pasang">pasang<span class="arw">→</span></a><a class="btn" href="#kode">lihat kode<span class="arw">→</span></a></div>
     </div>
     <div class="lg:col-span-5 fade-up" data-delay=".1">
       <div class="spec">
         <div class="head"><span>spec</span><span class="dots"><i></i><i></i><i></i></span></div>
-        <div class="body"><div class="row"><span>sumber</span><span class="">youtubei/v1 · WEB_REMIX</span></div><div class="row"><span>kunci</span><span class="">dari halaman publik</span></div><div class="row"><span>login</span><span class="ok">tidak perlu</span></div><div class="row"><span>cache</span><span class="">6 jam</span></div><div class="row"><span>unduh</span><span class="">tidak ada</span></div><div class="row"><span>node</span><span class="">≥ 18</span></div></div>
+        <div class="body"><div class="row"><span>sumber</span><span class="">youtubei/v1 · WEB_REMIX</span></div><div class="row"><span>filter</span><span class="">5 jenis</span></div><div class="row"><span>lirik</span><span class="ok">tersedia</span></div><div class="row"><span>login</span><span class="ok">tidak perlu</span></div><div class="row"><span>cache</span><span class="">6 jam</span></div><div class="row"><span>node</span><span class="">≥ 18</span></div></div>
       </div>
     </div>
   </div>
@@ -58,7 +58,7 @@
 </div></section>
 <section><div class="mx-auto max-w-6xl px-5 fade-up">
   <div class="sec-head"><span class="sec-num">02</span><div><h2 class="sec-title">Perintah</h2></div></div>
-  <div class="cmds stagger"><div class="cmd"><code>cari &lt;kata&gt;</code><span>Pencarian lagu: judul, artis, album, pemutaran</span></div><div class="cmd"><code>tangga</code><span>Tangga lagu dari halaman charts</span></div><div class="cmd"><code>lagu &lt;videoId&gt;</code><span>Detail satu lagu beserta tautan</span></div><div class="cmd"><code>--json</code><span>Keluaran mentah</span></div><div class="cmd"><code>--maks N</code><span>Batas jumlah hasil, bawaan 10</span></div></div>
+  <div class="cmds stagger"><div class="cmd"><code>cari &lt;kata&gt;</code><span>Pencarian lagu: judul, artis, album, pemutaran</span></div><div class="cmd"><code>--jenis</code><span>Filter: lagu, video, album, artis, playlist</span></div><div class="cmd"><code>lirik &lt;videoId&gt;</code><span>Lirik lengkap dari tab Lirik</span></div><div class="cmd"><code>artis &lt;nama&gt;</code><span>Bio, lagu teratas, album, single, playlist</span></div><div class="cmd"><code>album &lt;judul&gt;</code><span>Daftar lagu + durasi + jumlah pemutaran</span></div><div class="cmd"><code>lagu &lt;videoId&gt;</code><span>Detail satu lagu beserta tautan</span></div><div class="cmd"><code>tangga</code><span>Tangga lagu dari halaman charts</span></div><div class="cmd"><code>--json / --maks N</code><span>Keluaran mentah, batas hasil</span></div></div>
 </div></section>
 <section><div class="mx-auto max-w-6xl px-5 fade-up">
   <div class="sec-head"><span class="sec-num">03</span><div><h2 class="sec-title">Contoh keluaran</h2><p class="sec-sub">Diambil dari respons server sungguhan, bukan contoh karangan.</p></div></div>
@@ -76,11 +76,23 @@
  Durasi  3.15
  Tautan  music.youtube.com/watch?v=M4-XU0a2hf0
 
-<span class="p">$</span> node nyx-ytm.mjs tangga
- Tangga lagu video
-   Trending 20 · Video Musik Teratas Harian
- Artis teratas
-   The Weeknd · 40,4 jt subscriber</pre></div>
+<span class="p">$</span> node nyx-ytm.mjs lirik M4-XU0a2hf0
+ まるで御伽の話
+ 終わり迎えた証
+ 長過ぎる旅路から
+ 切り出した一節
+
+<span class="p">$</span> node nyx-ytm.mjs artis yoasobi
+ Yoasobi adalah superduo musik asal Jepang ...
+ Album
+   THE BOOK for                  2026
+   E-SIDE 4                      2026
+ Single &amp; EP
+   KILLA                         Single • 2026
+
+<span class="p">$</span> node nyx-ytm.mjs album "E-SIDE 2"
+  1. The Blessing        3.13 · 359 jt pemutaran
+  2. If I Could Draw Life 3.23 · 1,3 jt pemutaran</pre></div>
 </div>
 
 </div></section>
@@ -96,7 +108,7 @@
 </div></section>
 <section><div class="mx-auto max-w-6xl px-5 fade-up">
   <div class="sec-head"><span class="sec-num">05</span><div><h2 class="sec-title">Catatan</h2></div></div>
-  <div class="notes"><p>Halaman <code>music.youtube.com</code> membawa <code>INNERTUBE_API_KEY</code> dan <code>clientVersion</code> di HTML-nya. Keduanya dipakai memanggil <code>youtubei/v1</code> dengan <code>clientName: WEB_REMIX</code>, endpoint yang sama dengan web.</p><p>Kunci bisa berputar kapan saja. Kalau permintaan dibalas 400 atau 403, modul mengambil kunci baru lalu mengulang sekali. Hasilnya disimpan 6 jam di <code>~/.nyx/ytm-config.json</code> dengan mode 600.</p><p>Tangga lagu mengikuti <b>wilayah koneksi</b>, bukan negara yang diminta. Dari server Hong Kong yang keluar tangga Hong Kong; dari jaringan Indonesia yang keluar tangga Indonesia. Kolom <code>gl</code> di konteks tidak mengubah ini.</p><p>Tidak ada pengunduhan audio. Modul berhenti di metadata dan tautan ke halaman lagunya.</p></div>
+  <div class="notes"><p>Halaman <code>music.youtube.com</code> membawa <code>INNERTUBE_API_KEY</code> dan <code>clientVersion</code> di HTML-nya. Keduanya dipakai memanggil <code>youtubei/v1</code> dengan <code>clientName: WEB_REMIX</code>, endpoint yang sama dengan web.</p><p>Kunci bisa berputar kapan saja. Kalau permintaan dibalas 400 atau 403, modul mengambil kunci baru lalu mengulang sekali. Hasilnya disimpan 6 jam di <code>~/.nyx/ytm-config.json</code> dengan mode 600.</p><p>Tangga lagu mengikuti <b>wilayah koneksi</b>, bukan negara yang diminta. Dari server Hong Kong yang keluar tangga Hong Kong; dari jaringan Indonesia yang keluar tangga Indonesia. Kolom <code>gl</code> di konteks tidak mengubah ini.</p><p>Halaman lagu punya empat tab: Berikutnya, Lirik, Komentar, dan Terkait. Yang bisa diambil hanya Lirik (lewat browseId di tab) dan antrean Berikutnya. Komentar tidak tersedia karena YouTube Music memang mematikan komentar.</p><p>Halaman artis mengembalikan tujuh rak sekaligus: Album, Single & EP, Video, Pertunjukan langsung, Termasuk di, Playlist dari artis, dan Penggemar mungkin juga suka. Bio diambil dari musicDescriptionShelfRenderer.</p><p>Tidak ada pengunduhan audio. Modul berhenti di metadata, lirik, dan tautan ke halaman lagunya.</p></div>
 </div></section>
 </main><footer><div class="mx-auto max-w-6xl px-5">
   <div class="foot">
