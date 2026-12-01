@@ -52,6 +52,15 @@
   .tk-l{color:#569CD6}
   .tk-f{color:#DCDCAA}
   .tk-t{color:#4EC9B0}
+
+  /* scrollbar gelap (Chromium/WebKit + Firefox) */
+  :root{color-scheme:dark}
+  *{scrollbar-width:thin;scrollbar-color:#2b3540 #0d1114}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#0d1114}
+  ::-webkit-scrollbar-thumb{background:#2b3540;border-radius:6px;border:2px solid #0d1114}
+  ::-webkit-scrollbar-thumb:hover{background:#3d4a58}
+  ::-webkit-scrollbar-corner{background:#0d1114}
 </style>
 </head>
 <body>
