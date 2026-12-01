@@ -140,7 +140,7 @@
     </p>
 
     <div class="marks rise">
-      <span>1 proyek dibuka</span><span>MIT</span><span>Indonesia</span><span>dibuat 2026</span>
+      <span>2 proyek dibuka</span><span>MIT</span><span>Indonesia</span><span>dibuat 2026</span>
     </div>
   </div>
 </header>
@@ -154,20 +154,33 @@
         <li class="proj reveal">
           <span class="num">01</span>
           <div>
-            <h3><a href="./nyx-project.html">nyx-project</a></h3>
-            <p class="desc">CLI layanan seluler. Dua modul: Bima+ (Tri/IOH) dan Telkomsel. Pulsa, 106 subkategori paket, beli lewat QRIS, paket darurat, poin dan reward. <b>Satu file per modul, tanpa npm.</b></p>
+            <h3><a href="./bima.html">bima-plus</a></h3>
+            <p class="desc">Tri / IOH. Pulsa, sisa kuota tiap paket, 106 subkategori, tagihan QRIS, paket darurat, poin BonsTri. <b>Satu berkas, 68 KB, tanpa npm.</b></p>
             <p class="meta"><i>aktif</i><span class="sep">/</span>MIT<span class="sep">/</span>v1.0.0<span class="sep">/</span>Node 18+</p>
-            <a class="go" href="./nyx-project.html">buka &rarr;</a>
+            <a class="go" href="./bima.html">buka &rarr;</a>
           </div>
-          <pre class="snip"><span class="cmm"># Linux / macOS</span>
-<span class="pp">$</span> curl -fsSL .../install.sh | bash
-<span class="pp">$</span> nyx login 08xxxxxxxxxx
-<span class="pp">$</span> nyx paket 2383
-<span class="pp">$</span> nyx tsel status</pre>
+          <pre class="snip"><span class="cmm"># linux / macos</span>
+<span class="pp">$</span> curl -fsSL .../nyx-bima.mjs -o nyx-bima.mjs
+<span class="pp">$</span> node nyx-bima.mjs login 08xxxxxxxxxx
+<span class="pp">$</span> node nyx-bima.mjs status</pre>
+        </li>
+
+        <li class="proj reveal">
+          <span class="num">02</span>
+          <div>
+            <h3><a href="./mytelkomsel.html">mytelkomsel</a></h3>
+            <p class="desc">Telkomsel. Login OTP, kartu akun, penawaran paket, tagihan QRIS yang sudah diuji, poin, 1.770 reward, 75 voucher game. <b>Satu berkas, 40 KB.</b></p>
+            <p class="meta"><i>aktif</i><span class="sep">/</span>MIT<span class="sep">/</span>Node 18+</p>
+            <a class="go" href="./mytelkomsel.html">buka &rarr;</a>
+          </div>
+          <pre class="snip"><span class="cmm"># linux / macos</span>
+<span class="pp">$</span> curl -fsSL .../nyx-tsel.mjs -o nyx-tsel.mjs
+<span class="pp">$</span> node nyx-tsel.mjs login 0812xxxxxxx
+<span class="pp">$</span> node nyx-tsel.mjs status</pre>
         </li>
 
       </ul>
-      <p class="note" style="margin-top:26px">Proyek lain sedang dirapikan. Yang dibuka dulu cuma nyx-project.</p>
+      <p class="note" style="margin-top:26px">Dua modul, dua berkas terpisah, satu repo. Ambil yang kamu butuhkan saja.</p>
     </section>
   </div>
 </main>

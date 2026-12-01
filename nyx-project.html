@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nyx-project — NYX PROJECT</title>
-<meta name="description" content="nyx-project — CLI open source (MIT) untuk layanan seluler Indonesia. Modul bima (Tri/IOH) dan tsel (Telkomsel): kuota, katalog paket, beli via QRIS, poin, reward, voucher game.">
+<title>dua modul — NYX</title>
+<meta name="description" content="Dua modul terpisah: bima-plus (Tri/IOH) dan mytelkomsel (Telkomsel). Satu berkas per aplikasi, MIT, tanpa dependency.">
 <meta name="theme-color" content="#0b0a0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0a0f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23e3a455' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <style>
@@ -195,205 +195,62 @@
   <div class="wrap">
     <div class="brand rise">
       <span class="glyph">N</span>
-      <b>nyx-project</b>
+      <b>dua modul</b>
       <span style="font-family:var(--mono);font-size:12px;color:var(--muted)"><a href="./">&larr; semua proyek</a></span>
     </div>
 
-    <h1 class="rise">Kelola paket dan kuota<br><em>tanpa membuka aplikasi.</em></h1>
+    <h1 class="rise">Satu repo,<br><em>dua berkas terpisah.</em></h1>
 
     <p class="lead rise">
-      Modul <b>bima</b> untuk nomor Tri: cek pulsa, lihat sisa kuota tiap paket,
-      telusuri 106 subkategori, lalu bayar lewat QRIS kalau memang mau beli.
-      Satu file, nol dependency.
+      Kode Tri/IOH dan Telkomsel tidak lagi digabung. Cari yang sesuai aplikasi yang kamu
+      butuhkan, ambil satu berkasnya, jalankan dengan Node.
     </p>
 
     <div class="marks rise">
-      <span>v1.0.0</span><span>MIT</span><span>Node 18+</span><span>tanpa npm</span><span>Linux · macOS · Windows</span>
+      <span>MIT</span><span>Node 18+</span><span>tanpa npm</span><span>Indonesia</span>
     </div>
-
-    <p class="toc rise"><a href="#pasang">pasang</a><a href="#kode">kode</a><a href="#fitur">fitur</a><a href="#perintah">perintah</a><a href="#modul">modul</a><a href="#catatan">catatan</a></p>
 
     <div class="actions rise">
       <a class="btn solid" href="https://github.com/Akwds01/nyx-project">GitHub</a>
-      <a class="btn" href="#kode">kode sumber</a>
-      <a class="btn" href="./kode.html">semua file</a>
+      <a class="btn" href="./bima.html">bima-plus</a>
+      <a class="btn" href="./mytelkomsel.html">mytelkomsel</a>
     </div>
   </div>
 </header>
 
-<section id="pasang">
-  <div class="wrap reveal">
-    <h2>Pasang</h2>
-
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" data-pane="linux">linux / macos</button>
-      <button class="tab" role="tab" aria-selected="false" data-pane="win">windows</button>
-      <button class="tab" role="tab" aria-selected="false" data-pane="manual">manual</button>
-    </div>
-
-    <div class="pane codebox">
-      <button class="copy" data-copy="linux">salin</button>
-      <pre class="on" data-pane="linux"><span class="pp">$</span> curl -fsSL https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/install.sh | bash
-<span class="pp">$</span> nyx login 08xxxxxxxxxx
-<span class="pp">$</span> nyx verify 123456
-<span class="pp">$</span> nyx</pre>
-
-      <pre data-pane="win"><span class="pp">&gt;</span> irm https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/install.ps1 | iex
-<span class="pp">&gt;</span> nyx login 08xxxxxxxxxx
-<span class="pp">&gt;</span> nyx verify 123456
-<span class="pp">&gt;</span> nyx</pre>
-
-      <pre data-pane="manual"><span class="pp">$</span> git clone https://github.com/Akwds01/nyx-project
-<span class="pp">$</span> cd nyx-project &amp;&amp; node build.mjs
-<span class="pp">$</span> node dist/nyx.mjs status</pre>
-    </div>
-
-    <p class="note">
-      Installer menaruh aplikasi di <code>~/.nyx/nyx.mjs</code> (Windows: <code>%LOCALAPPDATA%\NYX</code>)
-      dan membuat empat perintah: <b>nyx</b>, <b>nusa</b>, <b>bima</b>, <b>tri</b>. Tanpa root, tanpa npm.
-    </p>
+<main>
+  <div class="wrap">
+    <section id="daftar">
+      <h2>Modul</h2>
+      <ul class="list">
+        <li class="proj reveal">
+          <span class="num">01</span>
+          <div>
+            <h3><a href="./bima.html">bima-plus</a></h3>
+            <p class="desc">Tri / IOH. Kuota, 106 subkategori, QRIS, paket darurat, poin BonsTri.</p>
+            <p class="meta"><span class="sep">/</span>68 KB<span class="sep">/</span>nyx-bima.mjs</p>
+            <a class="go" href="./bima.html">buka &rarr;</a>
+          </div>
+          <pre class="snip"><span class="pp">$</span> node nyx-bima.mjs status</pre>
+        </li>
+        <li class="proj reveal">
+          <span class="num">02</span>
+          <div>
+            <h3><a href="./mytelkomsel.html">mytelkomsel</a></h3>
+            <p class="desc">Telkomsel. OTP, paket, QRIS, poin, reward, voucher game.</p>
+            <p class="meta"><span class="sep">/</span>40 KB<span class="sep">/</span>nyx-tsel.mjs</p>
+            <a class="go" href="./mytelkomsel.html">buka &rarr;</a>
+          </div>
+          <pre class="snip"><span class="pp">$</span> node nyx-tsel.mjs status</pre>
+        </li>
+      </ul>
+      <p class="note" style="margin-top:26px">
+        Ada juga <code>dist/nyx.mjs</code> yang menggabungkan keduanya dengan menu pilih modul,
+        plus installer satu baris. Itu hasil rakitan, bukan tempat menulis fitur baru.
+      </p>
+    </section>
   </div>
-</section>
-
-<section id="kode">
-  <div class="wrap reveal">
-    <h2>Kode sumber</h2>
-
-    <span class="lbl">nyx.mjs · seluruh aplikasi dalam satu file</span>
-    <p class="stats" id="code-stats">memuat kode…</p>
-    <div class="kodewrap">
-      <button class="mini" data-copy-pre="full-code">salin semua</button>
-      <pre class="full" id="full-code" data-src="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx.mjs" data-stats="code-stats">// memuat…</pre>
-    </div>
-    <p class="src-links">
-      <a href="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx.mjs" download>unduh nyx.mjs (100 KB)</a>
-      <a href="https://github.com/Akwds01/nyx-project/blob/main/dist/nyx.mjs">lihat di GitHub</a>
-      <a href="./kode.html">file lainnya</a>
-    </p>
-
-    <p class="note">
-      Isi di atas sama persis dengan file yang dipakai installer: library API, mode interaktif, kredit, semua perintah.
-      Simpan sebagai <code>nyx.mjs</code> lalu jalankan <code>node nyx.mjs</code>.
-    </p>
-
-    <span class="lbl" style="margin-top:38px">nyx-tsel.mjs · hanya Telkomsel, tanpa kode bima</span>
-    <p class="stats" id="tsel-code-stats">memuat kode…</p>
-    <div class="kodewrap">
-      <button class="mini" data-copy-pre="tsel-code">salin semua</button>
-      <pre class="full" id="tsel-code" data-src="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-tsel.mjs" data-stats="tsel-code-stats">// memuat…</pre>
-    </div>
-    <p class="src-links">
-      <a href="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-tsel.mjs" download>unduh nyx-tsel.mjs (40 KB)</a>
-      <a href="https://gist.github.com/Akwds01/6eea70b15ee824481339c5afd710ba8f">gist</a>
-      <a href="https://github.com/Akwds01/nyx-project/blob/main/cli-tsel.mjs">sumber CLI</a>
-    </p>
-  </div>
-</section>
-
-<section id="file">
-  <div class="wrap reveal">
-    <h2>Satu file per modul</h2>
-    <p>
-      Tiap modul punya berkasnya sendiri. Kalau cuma butuh Telkomsel, tidak perlu ikut
-      membawa kode Tri. Aturan pemisahan ini ditulis di
-      <a href="https://github.com/Akwds01/nyx-project/blob/main/CONTRIBUTING.md#struktur-satu-modul-satu-berkas">CONTRIBUTING.md</a>.
-    </p>
-    <table>
-      <thead><tr><th>berkas</th><th>isi</th><th>ukuran</th></tr></thead>
-      <tbody>
-        <tr><td><code>dist/nyx.mjs</code></td><td>bima + tsel + menu pilih modul</td><td>100 KB</td></tr>
-        <tr><td><code>dist/nyx-tsel.mjs</code></td><td>khusus Telkomsel, mandiri</td><td>40 KB</td></tr>
-      </tbody>
-    </table>
-
-    <span class="lbl">pakai yang tsel saja</span>
-    <pre><span class="pp">$</span> curl -fsSL https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-tsel.mjs -o nyx-tsel.mjs
-<span class="pp">$</span> node nyx-tsel.mjs status</pre>
-
-    <p class="note">
-      Tanpa argumen, berkas itu langsung membuka menu: login OTP, ringkasan akun, paket,
-      tagihan QRIS, poin, katalog reward, voucher game.
-    </p>
-  </div>
-</section>
-
-<section id="fitur">
-  <div class="wrap reveal">
-    <h2>Yang bisa dilakukan</h2>
-    <ul class="fitur">
-      <li><span class="k">status</span><p>Pulsa, masa aktif, sisa kuota tiap paket, poin BonsTri, dan peringatan kalau ada pinjaman darurat yang belum lunas.</p></li>
-      <li><span class="k">kategori</span><p>Happy Harian, Happy Bulanan, ISTIMEWA, Happy 5G, AlwaysOn, roaming 19 negara. Jumlah paket tiap kategori dihitung sekali, disimpan 24 jam.</p></li>
-      <li><span class="k">promo</span><p>Dua sumber diskon per nomor: personalisasi dan CVM. Di situ paket "Pasti Murah" muncul, padahal katalog utamanya kosong.</p></li>
-      <li><span class="k">beli</span><p>Pilih paket, konfirmasi, tagihan QRIS jadi dan link gambar QR langsung tampil. Berlaku 10 menit. Tidak dibayar, tidak ada potongan.</p></li>
-      <li><span class="k">darurat</span><p>Empat paket pinjaman kuota waktu pulsa habis. Aktif langsung, tagihannya menyusul.</p></li>
-      <li><span class="k">menu</span><p>Jalankan <code>nyx</code> saja: banner, login OTP, lalu menu bernomor 1 sampai 11.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section id="perintah">
-  <div class="wrap reveal">
-    <h2>Perintah</h2>
-    <table>
-      <thead><tr><th>perintah</th><th>fungsi</th></tr></thead>
-      <tbody>
-        <tr><td><code>nyx</code></td><td>Menu interaktif, login otomatis kalau belum ada sesi</td></tr>
-        <tr><td><code>nyx status</code></td><td>Kartu ringkasan akun</td></tr>
-        <tr><td><code>nyx kategori</code></td><td>Daftar subkategori dan jumlah paket</td></tr>
-        <tr><td><code>nyx paket &lt;id&gt;</code></td><td>Daftar paket dalam kategori</td></tr>
-        <tr><td><code>nyx promo</code></td><td>Penawaran personal dan CVM</td></tr>
-        <tr><td><code>nyx beli &lt;kode&gt;</code></td><td>Buat tagihan QRIS</td></tr>
-        <tr><td><code>nyx darurat</code></td><td>Paket darurat saat pulsa kurang</td></tr>
-        <tr><td><code>nyx about</code></td><td>Kredit proyek dan tautan kontak</td></tr>
-      </tbody>
-    </table>
-    <span class="lbl" style="margin-top:34px">modul tsel (Telkomsel)</span>
-    <table>
-      <thead><tr><th>perintah</th><th>fungsi</th></tr></thead>
-      <tbody>
-        <tr><td><code>nyx tsel login &lt;nomor&gt;</code></td><td>Kirim OTP lewat CIAM</td></tr>
-        <tr><td><code>nyx tsel verify &lt;otp&gt;</code></td><td>Tukar OTP jadi sesi</td></tr>
-        <tr><td><code>nyx tsel status</code></td><td>Pulsa, masa aktif, poin, kuota per bucket</td></tr>
-        <tr><td><code>nyx tsel paket</code></td><td>Penawaran paket dan harganya</td></tr>
-        <tr><td><code>nyx tsel beli &lt;id&gt; qris</code></td><td>Tagihan QRIS, berlaku 30 menit</td></tr>
-        <tr><td><code>nyx tsel profil</code></td><td>Brand, paket, masa aktif, PUK (disamarkan)</td></tr>
-        <tr><td><code>nyx tsel poin</code></td><td>Telkomsel Poin dan mutasinya</td></tr>
-        <tr><td><code>nyx tsel reward --maks 12000</code></td><td>Katalog reward yang terjangkau</td></tr>
-        <tr><td><code>nyx tsel voucher</code></td><td>13 voucher fisik</td></tr>
-        <tr><td><code>nyx tsel game</code></td><td>75 game top-up</td></tr>
-      </tbody>
-    </table>
-
-  </div>
-</section>
-
-<section id="modul">
-  <div class="wrap reveal">
-    <h2>Modul</h2>
-    <ul class="fitur">
-      <li><span class="k">bima · aktif</span><p>Tri / IOH. Cek kuota, katalog, QRIS, paket darurat, poin BonsTri, promo personal.</p></li>
-      <li><span class="k">tsel · aktif</span><p>Telkomsel / MyTelkomsel. Login OTP, kartu akun, paket, poin, reward, voucher, dan pembelian QRIS yang sudah diuji dengan uang sungguhan.</p></li>
-      <li><span class="k">im3 · rencana</span><p>Endpoint myIM3 sudah dipetakan, menyusul sebagai modul terpisah.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section id="catatan">
-  <div class="wrap reveal letter">
-    <h2>Catatan pembuat</h2>
-    <p>
-      Saya bikin ini karena malas buka aplikasi cuma untuk cek sisa kuota. Awalnya skrip kecil
-      di Termux, lalu jadi CLI setelah ternyata endpoint-nya bisa dipanggil langsung.
-      Bagian yang paling lama bukan nulis kode, tapi membongkar APK untuk menemukan
-      enkripsi body dan urutan header.
-    </p>
-    <p>
-      Saya masih pakai nomor sendiri, jadi kalau kamu menemukan endpoint yang belum tertangani
-      atau paket yang tidak muncul, buka issue di repo. Laporan dari operator atau wilayah lain
-      sangat membantu.
-    </p>
-  </div>
-</section>
+</main>
 
 <footer>
   <div class="wrap row">
