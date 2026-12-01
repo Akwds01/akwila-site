@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kode sumber — akwila.my.id</title>
+<meta name="description" content="Kode sumber proyek NYX PROJECT dan bot WhatsApp: salin atau unduh langsung.">
+<meta name="theme-color" content="#0b0e10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0e10'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='17' font-weight='700' fill='%237ce38f' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--bg:#0b0e10;--panel:#12161a;--line:#242c33;--fg:#e6edf3;--muted:#8b98a5;
+        --accent:#7ce38f;--accent-dim:#2f6b3d;
+        --mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header{padding:48px 0 26px}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .mark{width:34px;height:34px;border:1px solid var(--accent-dim);border-radius:8px;display:grid;place-items:center;
+        font-family:var(--mono);font-weight:700;color:var(--accent)}
+  .brand b{font-family:var(--mono);letter-spacing:.12em;font-size:12.5px;text-transform:uppercase}
+  .brand span{color:var(--muted);font-size:13px}
+  h1{font-size:clamp(21px,4.2vw,27px);margin:0 0 10px;font-weight:600}
+  .lead{color:var(--muted);max-width:60ch;margin:0}
+  h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+     margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  main{padding:6px 0 40px}
+  .file{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px;margin-bottom:14px}
+  .fhead{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+  .proj{font-family:var(--mono);font-size:11px;color:var(--accent)}
+  .file h3{margin:2px 0 4px;font-size:15.5px;font-family:var(--mono)}
+  .file p{margin:0;color:var(--muted);font-size:14px;max-width:52ch}
+  .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:12px;padding:7px 11px;border:1px solid var(--line);border-radius:7px;
+       background:#161b20;color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block}
+  .btn:hover{border-color:var(--accent-dim);text-decoration:none}
+  .btn.copy.done{color:var(--accent);border-color:var(--accent-dim)}
+  .stats{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:8px 0 0}
+  details{margin-top:10px}
+  summary{cursor:pointer;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  summary:hover{color:var(--accent)}
+  pre.code{margin:10px 0 0;background:#0d1114;border:1px solid var(--line);border-radius:9px;padding:13px;
+           font-family:var(--mono);font-size:11.5px;line-height:1.62;color:#cfe8d4;overflow:auto;max-height:420px}
+  footer{padding:24px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  @media (max-width:620px){.acts{width:100%} pre.code{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">A</div>
+      <div><b>Akwila Dimas</b><br><span><a href="./">&larr; semua proyek</a></span></div>
+    </div>
+    <h1>Kode sumber</h1>
+    <p class="lead">Langsung dari repo, tanpa dipotong. Tombol <b>salin</b> menaruh seluruh isi file ke clipboard, <b>unduh</b> menyimpan filenya. Lisensi MIT, Copyright (c) 2026 Akwila Dimas.</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>5 file</h2>
+    
+    <article class="file" id="bima-mjs">
+      <div class="fhead">
+        <div>
+          <span class="proj">nyx-project</span>
+          <h3>lib/bima.mjs</h3>
+          <p>Client API Bima+: auth OTP, enkripsi AES-GCM, peta endpoint, beli QRIS, SOS, rewards.</p>
+        </div>
+        <div class="acts">
+          <button class="btn copy" data-src="src/bima.mjs">salin</button>
+          <a class="btn dl" href="src/bima.mjs" download>unduh</a>
+          <a class="btn" href="https://github.com/Akwds01/nyx-project/blob/main/lib/bima.mjs">GitHub</a>
+        </div>
+      </div>
+      <p class="stats">635 baris · 24.7 KB</p>
+      <details>
+        <summary>lihat kode (80 baris pertama)</summary>
+        <pre class="code">// NYX PROJECT — terminal toolkit (modul: bima / Tri-IOH)
+// Author  : Akwila Dimas
+// GitHub  : https://github.com/Akwds01
+// Telegram: https://t.me/nyx_projectss   ·   https://t.me/NYX_PROJECTS
+// WhatsApp: https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y
+// Sumber / referensi:
+//   - https://github.com/vermaysha/bima-plus
+//   - https://github.com/0xtbug/telbot
+//   - https://github.com/Najihh/EnQuota
+//   - https://gist.github.com/ayashiiiyo/e2561dddd66e1259a17b3eac28c47b55 (myIM3)
+// Detail di CLI: `nyx about`  ·  link: `nyx links`
+// License : MIT (2026, Akwila Dimas)
+// Bima+ (Tri / IOH) API client — Node 18+, tanpa dependency.
+// Bagian dari bima-cli. Semua endpoint &amp; resep terdokumentasi di README.md / FINDINGS.md.
+import crypto from &#x27;node:crypto&#x27;;
+import fs from &#x27;node:fs&#x27;;
+import os from &#x27;node:os&#x27;;
+import path from &#x27;node:path&#x27;;
+
+/* ------------------------------------------------------------------ config */
+
+export const BASE_URL = process.env.BIMA_BASE_URL || &#x27;https://bimaplus-api.ioh.co.id/api/v2&#x27;;
+export const APP_VERSION = process.env.BIMA_APP_VERSION || &#x27;5.18.0&#x27;;
+export const CHANNEL = process.env.BIMA_CHANNEL || &#x27;BIMA&#x27;;   // app = BIMA, web = PORTAL
+const OS = process.env.BIMA_OS || &#x27;Android&#x27;;
+const LANGUAGE = &#x27;ID&#x27;;
+const SERVICE_KEY = &#x27;FPi7ZP3Jy8Uv3KBd4QeG&#x27;;
+const HDR_AUTHORIZATION = &#x27;642d1cc69d90666962726e&#x27;;
+const AES_KEY = &#x27;A9$gT#2vXp!qW7LmZ@e4Ky8Nb3Hj5Uq9&#x27;;
+const AES_IV = &#x27;Rx4Cm9Pn2Vf8Kt6B&#x27;;
+const TIMEOUT_MS = Number(process.env.BIMA_TIMEOUT_MS || 30000);
+
+// Penyimpanan: ~/.nyx (brand baru), dengan fallback ke ~/.bima untuk instalasi lama.
+const NYX_DIR = path.join(os.homedir(), &#x27;.nyx&#x27;);
+const LEGACY_DIR = path.join(os.homedir(), &#x27;.bima&#x27;);
+const pilihSession = () =&gt; {
+  if (process.env.BIMA_SESSION) return process.env.BIMA_SESSION;
+  for (const f of [path.join(NYX_DIR, &#x27;session.json&#x27;), path.join(LEGACY_DIR, &#x27;session.json&#x27;)]) {
+    try { if (fs.existsSync(f)) return f; } catch {}
+  }
+  return path.join(NYX_DIR, &#x27;session.json&#x27;);
+};
+export const SESSION_PATH = pilihSession();
+export const categoryCachePath = (msisdn) =&gt;
+  path.join(path.dirname(SESSION_PATH), `categories${msisdn ? &#x27;-&#x27; + String(msisdn) : &#x27;&#x27;}.json`);
+
+const DEVICE_ID_PATH = path.join(path.dirname(SESSION_PATH), &#x27;device.id&#x27;);
+/** Device ID acak per instalasi (bukan kredensial; bisa di-set via BIMA_DEVICE_ID). */
+const resolveDeviceId = () =&gt; {
+  if (process.env.BIMA_DEVICE_ID) return process.env.BIMA_DEVICE_ID;
+  try { const t = fs.readFileSync(DEVICE_ID_PATH, &#x27;utf8&#x27;).trim(); if (/^[0-9a-f]{32}$/i.test(t)) return t; } catch {}
+  const id = crypto.randomBytes(16).toString(&#x27;hex&#x27;);
+  try {
+    fs.mkdirSync(path.dirname(DEVICE_ID_PATH), { recursive: true });
+    fs.writeFileSync(DEVICE_ID_PATH, id, { mode: 0o600 });
+  } catch {}
+  return id;
+};
+
+export const ENDPOINTS = Object.freeze({
+  guest: &#x27;/token/guest/v1&#x27;,
+  sendOtp: &#x27;/otp/send/v1&#x27;,
+  validateOtp: &#x27;/otp/validate/v2&#x27;,
+  profile: &#x27;/profile/get&#x27;,
+  dashboard: &#x27;/dashboard/get/v4&#x27;,
+  customerProfile: &#x27;/customerprofile/get&#x27;,
+  subscriberType: &#x27;/subscriber/gettype/v1&#x27;,
+  categories: &#x27;/appinit/all/categories&#x27;,
+  packageList: &#x27;/packages/getpackagelist?catid=&#x27;,
+  categoryTree: &#x27;/appinit/all/categories&#x27;,
+  packageDetail: &#x27;/packages/getpackage&#x27;,
+  personalize: &#x27;/personalization/packs&#x27;,
+  cvmOffers: &#x27;/dmp/personalization/cvmoffers&#x27;,
+  paymentChannels: &#x27;/payment/checkavailability&#x27;,
+  paymentDenoms: &#x27;/payment/getdenoms/v1&#x27;,
+  initiatePayment: &#x27;/esb/initiatepayment/v5&#x27;,
+  transactionHistory: &#x27;/transaction/history&#x27;,
+  transactionDetail: &#x27;/transaction/getbyid/v1&#x27;,
+  emgList: &#x27;/emg/servicelist/v1&#x27;,
+  emgActivate: &#x27;/emg/activate/v1&#x27;,</pre>
+        <p class="stats">… 555 baris lagi. Klik unduh untuk versi utuh.</p>
+      </details>
+    </article>
+    <article class="file" id="nyx-cli-mjs">
+      <div class="fhead">
+        <div>
+          <span class="proj">nyx-project</span>
+          <h3>cli.mjs</h3>
+          <p>Parser perintah, kartu ringkasan akun, dan perintah API bebas.</p>
+        </div>
+        <div class="acts">
+          <button class="btn copy" data-src="src/nyx-cli.mjs">salin</button>
+          <a class="btn dl" href="src/nyx-cli.mjs" download>unduh</a>
+          <a class="btn" href="https://github.com/Akwds01/nyx-project/blob/main/cli.mjs">GitHub</a>
+        </div>
+      </div>
+      <p class="stats">533 baris · 23.9 KB</p>
+      <details>
+        <summary>lihat kode (80 baris pertama)</summary>
+        <pre class="code">#!/usr/bin/env node
+// NYX PROJECT — terminal toolkit (modul: bima / Tri-IOH)
+// Author  : Akwila Dimas
+// GitHub  : https://github.com/Akwds01
+// Telegram: https://t.me/nyx_projectss   ·   https://t.me/NYX_PROJECTS
+// WhatsApp: https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y
+// Sumber / referensi:
+//   - https://github.com/vermaysha/bima-plus
+//   - https://github.com/0xtbug/telbot
+//   - https://github.com/Najihh/EnQuota
+//   - https://gist.github.com/ayashiiiyo/e2561dddd66e1259a17b3eac28c47b55 (myIM3)
+// Detail di CLI: `nyx about`  ·  link: `nyx links`
+// License : MIT (2026, Akwila Dimas) — bebas dipakai/diubah/dibagikan dengan notice
+import {
+  BimaClient, BimaError, loadSession, saveSession, SESSION_PATH, ENDPOINTS,
+  rupiah, localMsisdn, msisdn62, qrisImageUrl,
+  balanceOf, activePackagesOf, quotasOf, catalogOf, channelsOf, rewardsOf,
+  summaryOf, fmtBytes, fmtKB, activePackageDetails,
+} from &#x27;./lib/bima.mjs&#x27;;
+import { runInteractive } from &#x27;./lib/ui.mjs&#x27;;
+import { BRAND, creditLine } from &#x27;./lib/brand.mjs&#x27;;
+import { spawnSync } from &#x27;node:child_process&#x27;;
+
+const rawArgs = process.argv.slice(2);
+// NUSA: `nusa bima status` == `nusa status` (nama provider boleh disebut dulu)
+const PROVIDERS = new Set([&#x27;bima&#x27;, &#x27;bimaplus&#x27;, &#x27;tri&#x27;, &#x27;ioh&#x27;, &#x27;nyx&#x27;]);
+if (PROVIDERS.has(String(rawArgs[0] ?? &#x27;&#x27;).toLowerCase())) rawArgs.shift();
+const argv = rawArgs;
+const flags = new Set(argv.filter((a) =&gt; a.startsWith(&#x27;--&#x27;)));
+// flag yang butuh nilai: nilai setelahnya jangan dianggap argumen posisional
+const VALUE_FLAGS = new Set([&#x27;--maks&#x27;, &#x27;--channel&#x27;, &#x27;--cat&#x27;, &#x27;--session&#x27;, &#x27;--cari&#x27;]);
+const args = [];
+for (let i = 0; i &lt; argv.length; i++) {
+  const a = argv[i];
+  if (VALUE_FLAGS.has(a)) { i++; continue; }
+  if (a.startsWith(&#x27;--&#x27;)) continue;
+  args.push(a);
+}
+const flagValue = (name) =&gt; {
+  const i = argv.indexOf(name);
+  return i &gt;= 0 ? argv[i + 1] : null;
+};
+const cmd = (args[0] || &#x27;&#x27;).toLowerCase();
+const rest = args.slice(1);
+const asJson = flags.has(&#x27;--json&#x27;);
+const dryRun = flags.has(&#x27;--dry&#x27;);
+const curlOut = flags.has(&#x27;--curl&#x27;);
+
+// Tampilan kaya (kotak + warna) dipakai di semua OS. Di Windows console dipaksa
+// UTF-8 supaya karakter garis tampil benar; ASCII polos hanya kalau diminta manual.
+const PLAIN = process.env.NYX_PLAIN === &#x27;1&#x27; || process.env.NYX_ASCII === &#x27;1&#x27;;
+if (process.platform === &#x27;win32&#x27;) {
+  try { spawnSync(&#x27;chcp.com&#x27;, [&#x27;65001&#x27;], { stdio: &#x27;ignore&#x27; }); } catch {}
+}
+const BOX = PLAIN
+  ? { tl: &#x27;+&#x27;, tr: &#x27;+&#x27;, bl: &#x27;+&#x27;, br: &#x27;+&#x27;, h: &#x27;-&#x27;, v: &#x27;|&#x27; }
+  : { tl: &#x27;┌&#x27;, tr: &#x27;┐&#x27;, bl: &#x27;└&#x27;, br: &#x27;┘&#x27;, h: &#x27;─&#x27;, v: &#x27;│&#x27; };
+
+const C = (process.stdout.isTTY &amp;&amp; !PLAIN)
+  ? { dim: (s) =&gt; `\x1b[2m${s}\x1b[0m`, bold: (s) =&gt; `\x1b[1m${s}\x1b[0m`, green: (s) =&gt; `\x1b[32m${s}\x1b[0m`, yellow: (s) =&gt; `\x1b[33m${s}\x1b[0m`, red: (s) =&gt; `\x1b[31m${s}\x1b[0m`, cyan: (s) =&gt; `\x1b[36m${s}\x1b[0m` }
+  : { dim: (s) =&gt; s, bold: (s) =&gt; s, green: (s) =&gt; s, yellow: (s) =&gt; s, red: (s) =&gt; s, cyan: (s) =&gt; s };
+
+const out = (obj) =&gt; { if (asJson) console.log(JSON.stringify(obj, null, 2)); };
+const line = (s = &#x27;&#x27;) =&gt; { if (!asJson) console.log(s); };
+const pad = (s, n) =&gt; String(s).padEnd(n).slice(0, n);
+
+function needSession() {
+  const s = loadSession();
+  if (!s?.tokenId) {
+    console.error(C.red(&#x27;Belum login.&#x27;) + &#x27; Jalankan: &#x27; + C.bold(&#x27;node cli.mjs login 08xxxxxxxxxx&#x27;));
+    process.exit(2);
+  }
+  return BimaClient.fromSession(s);
+}
+
+function fail(err) {
+  const e = err instanceof BimaError ? err : new BimaError(err.message);
+  console.error(C.red(`✖ ${e.message}`) + (e.code ? C.dim(` [${e.code}]`) : &#x27;&#x27;));
+  process.exit(1);
+}</pre>
+        <p class="stats">… 453 baris lagi. Klik unduh untuk versi utuh.</p>
+      </details>
+    </article>
+    <article class="file" id="audiosticker-native-js">
+      <div class="fhead">
+        <div>
+          <span class="proj">wa-audiosticker</span>
+          <h3>features/audiosticker-native.js</h3>
+          <p>Stiker bersuara: patch proto Baileys, EXIF pack, waveform.</p>
+        </div>
+        <div class="acts">
+          <button class="btn copy" data-src="src/audiosticker-native.js">salin</button>
+          <a class="btn dl" href="src/audiosticker-native.js" download>unduh</a>
+          <a class="btn" href="https://github.com/Akwds01/wa-audiosticker/blob/main/features/audiosticker-native.js">GitHub</a>
+        </div>
+      </div>
+      <p class="stats">375 baris · 11.9 KB</p>
+      <details>
+        <summary>lihat kode (80 baris pertama)</summary>
+        <pre class="code">// ═══════════════════════════════════════════
+//  FITUR: AUDIO STICKER NATIVE (tanpa API)
+//  Stiker asli bersuara — ikon speaker + waveform di WA
+//  Diadaptasi dari plugin elysia (arthazy)
+// ═══════════════════════════════════════════
+import {
+  proto,
+  prepareWAMessageMedia,
+  downloadContentFromMessage,
+} from &quot;@adiwajshing/baileys&quot;;
+import { randomBytes } from &quot;node:crypto&quot;;
+import fs from &quot;node:fs/promises&quot;;
+import os from &quot;node:os&quot;;
+import path from &quot;node:path&quot;;
+import { execFile } from &quot;node:child_process&quot;;
+import { promisify } from &quot;node:util&quot;;
+import sharp from &quot;sharp&quot;;
+import webpmux from &quot;node-webpmux&quot;;
+import config from &quot;../config.js&quot;;
+import { getSticker } from &quot;./sticker-settings.js&quot;;
+
+const execFileAsync = promisify(execFile);
+
+// Sesi audio per user: key &quot;chat|sender&quot; -&gt; { audioBuf }
+export const audioSession = new Map();
+
+// ── EXIF webp (nama pack &amp; author) ──
+async function addExif(webpBuf) {
+  try {
+    const img = new webpmux.Image();
+    await img.load(webpBuf);
+    const st = getSticker();
+    const json = {
+      &quot;sticker-pack-id&quot;: randomBytes(32).toString(&quot;hex&quot;),
+      &quot;sticker-pack-name&quot;: st.pack,
+      &quot;sticker-pack-publisher&quot;: st.author,
+      emojis: [&quot;&quot;],
+    };
+    const exifAttr = Buffer.from([
+      0x49, 0x49, 0x2a, 0x00, 0x08, 0x00, 0x00, 0x00, 0x01, 0x00, 0x41, 0x57,
+      0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x16, 0x00, 0x00, 0x00,
+    ]);
+    const jsonBuffer = Buffer.from(JSON.stringify(json), &quot;utf8&quot;);
+    const exif = Buffer.concat([exifAttr, jsonBuffer]);
+    exif.writeUIntLE(jsonBuffer.length, 14, 4);
+    img.exif = exif;
+    return await img.save(null);
+  } catch {
+    return webpBuf; // gagal exif → teruskan tanpa exif
+  }
+}
+
+// ── Patch proto WA agar audioStickerMessage tidak dibuang saat relay ──
+function patchMessageProto(M) {
+  if (!M || M.__audioStickerPatchedV4) return;
+
+  if (M.StickerMessage &amp;&amp; typeof M.StickerMessage.encode === &quot;function&quot;) {
+    const prevStickerEncode = M.StickerMessage.encode;
+    M.StickerMessage.encode = function (message, writer) {
+      const audio = message?.audioMessage;
+      if (audio &amp;&amp; Object.prototype.hasOwnProperty.call(message, &quot;audioMessage&quot;)) {
+        delete message.audioMessage;
+      }
+      const w = prevStickerEncode.call(this, message, writer);
+      if (audio &amp;&amp; M.AudioMessage) {
+        message.audioMessage = audio;
+        M.AudioMessage.encode(audio, w.uint32(210).fork()).ldelim();
+      }
+      return w;
+    };
+
+    if (typeof M.StickerMessage.fromObject === &quot;function&quot;) {
+      const prevStickerFromObj = M.StickerMessage.fromObject;
+      M.StickerMessage.fromObject = function (object) {
+        const msg = prevStickerFromObj.call(this, object);
+        if (object?.audioMessage) {
+          msg.audioMessage = M.AudioMessage?.fromObject
+            ? M.AudioMessage.fromObject(object.audioMessage)
+            : object.audioMessage;
+        }</pre>
+        <p class="stats">… 295 baris lagi. Klik unduh untuk versi utuh.</p>
+      </details>
+    </article>
+    <article class="file" id="xcpt-main-js">
+      <div class="fhead">
+        <div>
+          <span class="proj">xcpt-bot</span>
+          <h3>main.js</h3>
+          <p>Bootstrap bot: koneksi, loader plugin, hot reload.</p>
+        </div>
+        <div class="acts">
+          <button class="btn copy" data-src="src/xcpt-main.js">salin</button>
+          <a class="btn dl" href="src/xcpt-main.js" download>unduh</a>
+          <a class="btn" href="https://github.com/Akwds01/xcpt-bot/blob/main/main.js">GitHub</a>
+        </div>
+      </div>
+      <p class="stats">739 baris · 25.8 KB</p>
+      <details>
+        <summary>lihat kode (80 baris pertama)</summary>
+        <pre class="code">process.env.NODE_NO_WARNINGS = &#x27;1&#x27;;
+process.removeAllListeners(&#x27;warning&#x27;);
+process.emitWarning = () =&gt; {};
+process.env[&#x27;NODE_TLS_REJECT_UNAUTHORIZED&#x27;] = &#x27;0&#x27;;
+
+import dns from &#x27;dns&#x27;;
+try { dns.setDefaultResultOrder(&#x27;ipv4first&#x27;); } catch (_) {}
+
+import &#x27;./config.js&#x27;;
+import { initSystem } from &#x27;./lib/system.js&#x27;;
+
+import path, { join } from &#x27;path&#x27;
+import pino from &#x27;pino&#x27;
+import ws from &#x27;ws&#x27;
+import syntaxerror from &#x27;syntax-error&#x27;
+import chalk from &#x27;chalk&#x27;
+import { platform } from &#x27;process&#x27;
+import { fileURLToPath, pathToFileURL } from &#x27;url&#x27;
+import { createRequire } from &#x27;module&#x27;
+import fs from &#x27;fs&#x27;
+const {
+  readdirSync,
+  statSync,
+  unlinkSync,
+  existsSync,
+  readFileSync,
+  mkdirSync,
+  writeFileSync,
+  watch
+} = fs
+import yargs from &#x27;yargs/yargs&#x27;
+import { spawn, exec } from &#x27;child_process&#x27;
+import { tmpdir } from &#x27;os&#x27;
+import { format, promisify } from &#x27;util&#x27;
+import { Boom } from &quot;@hapi/boom&quot;
+const { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, fetchLatestWaWebVersion, Browsers, makeCacheableSignalKeyStore, } = await import(&#x27;@adiwajshing/baileys&#x27;)
+import { Low, JSONFile } from &#x27;lowdb&#x27;
+import { makeWASocket, protoType, serialize } from &#x27;./lib/simple.js&#x27;
+let crmstore;
+try {
+  crmstore = (await import(&#x27;./lib/crmstore.js&#x27;)).default;
+  global.crmstore = crmstore;
+} catch (e) {
+  console.log(chalk.yellow(&#x27;[CRMStore Warning]:&#x27;), e.message);
+}
+const run = promisify(exec)
+
+const { CONNECTING } = ws
+
+protoType()
+serialize()
+
+global.opts = new Object(yargs(process.argv.slice(2)).exitProcess(false).parse())
+
+global.__filename = function filename(pathURL = import.meta.url, rmPrefix = platform !== &#x27;win32&#x27;) { return rmPrefix ? fileURLToPath(pathURL) : pathURL }
+global.__dirname = function dirname(pathURL) { return path.dirname(global.__filename(pathURL, true)) }
+
+global.prefix = global.defaultPrefix || new RegExp(&#x27;^[&#x27; + &#x27;!#$%+£¢€¥^°=¶∆×÷π√✓©®:;?&amp;.\\-/&#x27;.replace(/[|\\{}()[\]^$+*?.\-\^]/g, &#x27;\\$&amp;&#x27;) + &#x27;]&#x27;)
+global.db = new Low(new JSONFile(&#x27;database.json&#x27;))
+
+global.loadDatabase = async function loadDatabase() {
+  if(db.READ) return new Promise((resolve) =&gt; setInterval(async function () {
+    if(!db.READ) {
+      clearInterval(this)
+      resolve(db.data == null ? global.loadDatabase() : db.data)
+    }
+  }, 1 * 1000))
+  if(db.data !== null) return
+  db.READ = true
+  await db.read().catch(console.error)
+  db.READ = null
+  db.data = {
+    users: {},
+    chats: {},
+    stats: {},
+    msgs: {},
+    sticker: {},
+    settings: {},
+    ...(db.data || {})
+  }</pre>
+        <p class="stats">… 659 baris lagi. Klik unduh untuk versi utuh.</p>
+      </details>
+    </article>
+    <article class="file" id="brat-js">
+      <div class="fhead">
+        <div>
+          <span class="proj">NYX bot</span>
+          <h3>plugins/sticker/brat.js</h3>
+          <p>Plugin contoh: teks jadi stiker.</p>
+        </div>
+        <div class="acts">
+          <button class="btn copy" data-src="src/brat.js">salin</button>
+          <a class="btn dl" href="src/brat.js" download>unduh</a>
+          
+        </div>
+      </div>
+      <p class="stats">62 baris · 2.3 KB</p>
+      <details>
+        <summary>lihat kode (seluruhnya)</summary>
+        <pre class="code">// ═══════════════════════════════════════════
+//  FITUR: .brat — teks → stiker brat
+//  Pola referensi: /tmp/vynaa/plugins/sticker/brat.js (API vtech)
+//  Contoh: .brat halo dunia
+// ═══════════════════════════════════════════
+import axios from &quot;axios&quot;;
+import bu from &quot;../../lib/sticker.js&quot;;
+import { getSticker } from &quot;/root/wa-audiosticker/features/sticker-settings.js&quot;;
+
+const API_KEY = global.vtech || &quot;&quot;;
+
+async function fetchMedia(url) {
+    const res = await axios.get(url, {
+        responseType: &quot;arraybuffer&quot;,
+        timeout: 60000,
+        headers: { &quot;User-Agent&quot;: &quot;Mozilla/5.0 (Linux; Android 10)&quot; },
+    });
+    return Buffer.from(res.data);
+}
+
+const handler = async (m, { conn, text }) =&gt; {
+    try {
+        await m.react(&quot;⏳&quot;);
+        const t = (text || &quot;&quot;).trim();
+        if (!t) {
+            await m.react(&quot;❌&quot;);
+            return m.reply(&quot;Format salah\nContoh:\n.brat halo dunia&quot;);
+        }
+
+        const response = await axios.get(&quot;https://api.vtech.biz.id/api/brat&quot;, {
+            params: { apikey: API_KEY, text: t.slice(0, 120) },
+            timeout: 60000,
+            headers: { &quot;User-Agent&quot;: &quot;Mozilla/5.0 (Linux; Android 10)&quot; },
+        });
+
+        const result = response?.data;
+        if (!result || result.status !== true) {
+            throw new Error(result?.msg || result?.message || &quot;API gagal memproses&quot;);
+        }
+        if (!result.data?.url) throw new Error(&quot;URL gambar tidak ditemukan&quot;);
+
+        const buffer = await fetchMedia(String(result.data.url).trim());
+        if (!buffer.length) throw new Error(&quot;Gagal download gambar brat&quot;);
+
+        const st = getSticker();
+        const stiker = await bu.writeExif({ data: buffer, mimetype: &quot;image/png&quot;, ext: &quot;png&quot; }, { packName: st.pack, packPublish: st.author });
+        await conn.sendMessage(m.chat, { sticker: stiker }, { quoted: m });
+        await m.react(&quot;✅&quot;);
+    } catch (e) {
+        console.error(&quot;[BRAT Error]:&quot;, e?.response?.data || e.message);
+        await m.react(&quot;❌&quot;);
+        m.reply(&quot;❌ Gagal bikin brat: &quot; + (e.message || e));
+    }
+};
+
+handler.help = [&quot;brat &lt;teks&gt;&quot;];
+handler.tags = [&quot;sticker&quot;];
+handler.command = /^brat$/i;
+handler.limit = false;
+
+export default handler;
+</pre>
+        
+      </details>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="./">Beranda</a> · <a href="https://github.com/Akwds01">GitHub</a> · <a href="https://t.me/nyx_projectss">Telegram</a> ·
+    <a href="https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y">WhatsApp</a>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.btn.copy').forEach(function(btn){
+  btn.addEventListener('click', async function(){
+    var url = btn.dataset.src;
+    try {
+      var res = await fetch(url, {cache:'no-store'});
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var text = await res.text();
+      if (navigator.clipboard) { await navigator.clipboard.writeText(text); }
+      else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      btn.textContent = 'tersalin (' + Math.round(text.length/1024) + ' KB)';
+      btn.classList.add('done');
+      setTimeout(function(){ btn.textContent='salin'; btn.classList.remove('done'); }, 2500);
+    } catch (e) {
+      btn.textContent = 'gagal, buka file';
+      window.open(url, '_blank');
+    }
+  });
+});
+</script>
+</body>
+</html>

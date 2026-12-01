@@ -50,6 +50,11 @@
   pre.snip .k{color:#8fc8ff}
   pre.snip .s{color:#e8c468}
   .more{font-size:13.5px;font-family:var(--mono)}
+  .kodewrap{position:relative}
+  .kodewrap .mini{position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:10.5px;
+    padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:#161b20;color:var(--muted);cursor:pointer}
+  .kodewrap .mini:hover{color:var(--fg);border-color:var(--accent-dim)}
+  .kodewrap .mini.done{color:var(--accent);border-color:var(--accent-dim)}
   footer{padding:26px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
   footer .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
   @media (max-width:700px){
@@ -96,7 +101,7 @@
 <span class="p">$</span> nyx paket 2383
 <span class="p">$</span> nyx beli 2657</pre>
         <span class="lbl">kode · lib/bima.mjs</span>
-        <pre class="snip"><span class="k">async</span> buyQris(opts) {
+        <div class="kodewrap"><button class="mini" data-copy-pre>salin</button><pre class="snip" id="bima-mjs"><span class="k">async</span> buyQris(opts) {
   <span class="k">const</span> body = <span class="k">this</span>.qrisBodyPlain(opts);
   <span class="k">const</span> j = <span class="k">await</span> <span class="k">this</span>.post(ENDPOINTS.initiatePayment,
     encryptGcm(JSON.stringify(body)));
@@ -105,7 +110,7 @@
   <span class="k">return</span> { transid: d.uniqueTransactionCode,
            amount: d.amount,
            imageUrl: qrisImageUrl(d.actionData) };
-}</pre>
+}</pre><p style="margin:6px 0 0"><a class="more" href="./kode.html#bima-mjs">kode lengkap &rarr;</a></p></div>
       </div>
     </article>
 
@@ -124,7 +129,7 @@
 
 <span class="c"># hasil: stiker .webp bersuara</span></pre>
         <span class="lbl">kode · features/audiosticker-native.js</span>
-        <pre class="snip"><span class="k">async function</span> addExif(webpBuf) {
+        <div class="kodewrap"><button class="mini" data-copy-pre>salin</button><pre class="snip" id="audiosticker-native-js"><span class="k">async function</span> addExif(webpBuf) {
   <span class="k">try</span> {
     <span class="k">const</span> img = <span class="k">new</span> webpmux.Image();
     <span class="k">await</span> img.load(webpBuf);
@@ -135,7 +140,7 @@
     img.exif = Buffer.concat([exifAttr, jsonBuf]);
     <span class="k">return await</span> img.save(<span class="k">null</span>);
   } <span class="k">catch</span> { <span class="k">return</span> webpBuf; }
-}</pre>
+}</pre><p style="margin:6px 0 0"><a class="more" href="./kode.html#audiosticker-native-js">kode lengkap &rarr;</a></p></div>
       </div>
     </article>
 
@@ -154,7 +159,7 @@
 
 <span class="c"># plugin baru: plugins/nama.js</span></pre>
         <span class="lbl">kode · main.js</span>
-        <pre class="snip"><span class="k">async function</span> loadingPlugin() {
+        <div class="kodewrap"><button class="mini" data-copy-pre>salin</button><pre class="snip" id="xcpt-main-js"><span class="k">async function</span> loadingPlugin() {
   <span class="k">const</span> { default: PluginLoader } = <span class="k">await</span> <span class="k">import</span>(
     `file://${process.cwd()}/lib/loader.js`
   );
@@ -162,7 +167,7 @@
   <span class="k">await</span> pg.load();
   <span class="k">await</span> pg.watch();      <span class="c">// hot reload</span>
   global.plugins = pg.plugins;
-}</pre>
+}</pre><p style="margin:6px 0 0"><a class="more" href="./kode.html#xcpt-main-js">kode lengkap &rarr;</a></p></div>
       </div>
     </article>
 
@@ -179,7 +184,7 @@
 <span class="p">&gt;</span> .menuxcpt
 <span class="p">&gt;</span> .dl &lt;url&gt;</pre>
         <span class="lbl">kode · plugins/sticker/brat.js</span>
-        <pre class="snip"><span class="k">import</span> bu <span class="k">from</span> <span class="s">"../../lib/sticker.js"</span>;
+        <div class="kodewrap"><button class="mini" data-copy-pre>salin</button><pre class="snip" id="brat-js"><span class="k">import</span> bu <span class="k">from</span> <span class="s">"../../lib/sticker.js"</span>;
 <span class="k">import</span> { getSticker } <span class="k">from</span> <span class="s">".../sticker-settings.js"</span>;
 
 <span class="k">async function</span> fetchMedia(url) {
@@ -187,7 +192,7 @@
     responseType: <span class="s">"arraybuffer"</span>,
   });
   <span class="k">return</span> Buffer.from(res.data);
-}</pre>
+}</pre><p style="margin:6px 0 0"><a class="more" href="./kode.html#brat-js">kode lengkap &rarr;</a></p></div>
       </div>
     </article>
   </div>
@@ -197,6 +202,7 @@
   <div class="wrap row">
     <div>MIT © 2026 Akwila Dimas</div>
     <div>
+      <a href="./kode.html">Kode sumber</a> ·
       <a href="https://github.com/Akwds01">GitHub</a> ·
       <a href="https://t.me/nyx_projectss">Telegram</a> ·
       <a href="https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y">WhatsApp</a>
@@ -204,5 +210,20 @@
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('[data-copy-pre]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var pre = b.parentElement.querySelector('pre');
+    var text = pre.innerText;
+    function done(){ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){ b.textContent='salin'; b.classList.remove('done'); }, 2000); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
+    function fb(){
+      var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy');done();}catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
 </body>
 </html>
