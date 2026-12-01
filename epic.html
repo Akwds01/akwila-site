@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>epic — NYX</title>
+<meta name="description" content="Daftar game yang sedang digratiskan, kapan berakhir, dan apa yang menyusul. Tambahan pencarian toko dan daftar diskon dari endpoint launcher yang sama">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23c8f24e' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+<script defer src="/assets/site.js"></script>
+</head>
+<body>
+<div class="nav"><div class="mx-auto max-w-6xl px-5 nav-in">
+  <a class="mark" href="/"><span class="sig">N</span><b>nyx</b><span class="mono" style="color:var(--muted)">/ tk</span></a>
+  <nav class="flex items-center gap-5"><a class="lnk keep" href="/">proyek</a><a class="lnk" href="/bima.html">bima</a><a class="lnk" href="/mytelkomsel.html">telkomsel</a><a class="lnk" href="/steam.html">steam</a><a class="lnk" href="/epic.html" style=color:var(--acid)>epic</a><a class="lnk" href="/kode.html">kode</a><a class="lnk mono" href="https://github.com/Akwds01/nyx-project">github ↗</a></nav>
+</div></div>
+<header class="hero"><div class="mx-auto max-w-6xl px-5">
+  <div class="grid lg:grid-cols-12 gap-10 items-end">
+    <div class="lg:col-span-7">
+      <p class="kicker fade-up" data-delay="0">modul epic · 355 baris · 14 KB</p>
+      <h1 class="fade-up" data-delay=".06">Game gratis Epic, <em>sebelum lupa</em>.</h1>
+      <p class="lede fade-up" data-delay=".12">Daftar game yang sedang digratiskan, kapan berakhir, dan apa yang menyusul. Tambahan pencarian toko dan daftar diskon dari endpoint launcher yang sama.</p>
+      <div class="flex flex-wrap gap-3 fade-up" data-delay=".18"><a class="btn solid" href="#pasang">pasang<span class="arw">→</span></a><a class="btn" href="#kode">lihat kode<span class="arw">→</span></a></div>
+    </div>
+    <div class="lg:col-span-5 fade-up" data-delay=".1">
+      <div class="spec">
+        <div class="head"><span>spec</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="body"><div class="row"><span>sumber</span><span class="">launcher GraphQL</span></div><div class="row"><span>gratis</span><span class="">mingguan</span></div><div class="row"><span>negara</span><span class="">ID / US</span></div><div class="row"><span>harga</span><span class="">rupiah & dolar</span></div><div class="row"><span>login</span><span class="ok">tidak perlu</span></div><div class="row"><span>node</span><span class="">≥ 18</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+<main><section><div class="mx-auto max-w-6xl px-5 fade-up">
+  <div class="sec-head"><span class="sec-num">01</span><div><h2 class="sec-title">Pasang</h2><p class="sec-sub">Empat jalur. Kalau Node belum ada, pasang dulu lewat paket manager sistemmu atau termux.</p></div></div>
+  <div x-data="{ t: 'linux' }">
+  <div class="tabs" role="tablist"><button class="tab" role="tab" :aria-selected="t==='linux'" @click="t='linux'">linux / macos</button><button class="tab" role="tab" :aria-selected="t==='win'" @click="t='win'">windows</button><button class="tab" role="tab" :aria-selected="t==='termux'" @click="t='termux'">termux (android)</button><button class="tab" role="tab" :aria-selected="t==='manual'" @click="t='manual'">git clone</button></div>
+  <div class="panel"><pre id="inst-linux" x-show="t==='linux'" style="display:none"><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-epic.mjs -o nyx-epic.mjs
+<span class="p">$</span> node nyx-epic.mjs --help</pre><pre id="inst-win" x-show="t==='win'" style="display:none"><span class="p">PS&gt;</span> irm https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-epic.mjs -OutFile nyx-epic.mjs
+<span class="p">PS&gt;</span> node nyx-epic.mjs --help</pre><pre id="inst-termux" x-show="t==='termux'" style="display:none"><span class="p">$</span> pkg install -y nodejs
+<span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-epic.mjs -o nyx-epic.mjs
+<span class="p">$</span> node nyx-epic.mjs --help</pre><pre id="inst-manual" x-show="t==='manual'" style="display:none"><span class="p">$</span> git clone https://github.com/Akwds01/nyx-project
+<span class="p">$</span> cd nyx-project
+<span class="p">$</span> node build-epic.mjs
+<span class="p">$</span> node dist/nyx-epic.mjs --help</pre>
+    <div class="hint"><span>Node 18+ · tanpa npm · tanpa admin</span><button class="copy-btn" :data-copy="'inst-' + t">salin</button></div>
+  </div>
+</div>
+
+</div></section>
+<section><div class="mx-auto max-w-6xl px-5 fade-up">
+  <div class="sec-head"><span class="sec-num">02</span><div><h2 class="sec-title">Perintah</h2></div></div>
+  <div class="cmds stagger"><div class="cmd"><code>gratis</code><span>Game yang sedang gratis, plus tanggal berakhir dan yang menyusul</span></div><div class="cmd"><code>cari &lt;kata&gt;</code><span>Pencarian toko, harga ikut tampil</span></div><div class="cmd"><code>diskon [--maks N]</code><span>Yang sedang diskon, urut persentase</span></div><div class="cmd"><code>info &lt;judul&gt;</code><span>Ambil satu hasil paling cocok beserta tautan halaman</span></div><div class="cmd"><code>--json</code><span>Keluaran mentah untuk diolah sendiri</span></div><div class="cmd"><code>--cc=ID|US</code><span>Ganti negara, harga menyesuaikan</span></div></div>
+</div></section>
+<section><div class="mx-auto max-w-6xl px-5 fade-up">
+  <div class="sec-head"><span class="sec-num">03</span><div><h2 class="sec-title">Contoh keluaran</h2><p class="sec-sub">Diambil dari respons server sungguhan, bukan contoh karangan.</p></div></div>
+  <div class="code-wrap" style="margin-bottom:14px">
+  <div class="code-bar"><span>terminal · keluaran asli</span><button class="copy-btn" data-copy="self">salin</button></div>
+  <div class="code-scroll"><pre><span class="p">$</span> node nyx-epic.mjs gratis
+ Game gratis — ID (1 aktif, 1 menyusul)
+ Bread and Fred
+   harga asli IDR 103,999 · gratis sampai 04 Des 2026, 00.00
+   store.epicgames.com/p/3435439bd89847608f5299fb297d1466
+ akan datang:
+   Strange Antiquities · mulai 04 Des 2026
+
+<span class="p">$</span> node nyx-epic.mjs diskon --maks 3
+ -90%  Plaguetrix                     Rp699
+ -70%  The Tale of Bistun - Artbook   Rp3.299
+ -55%  COMMANDO INFERNO               Rp3.149
+
+<span class="p">$</span> node nyx-epic.mjs info hades --cc=US
+ Hades · $24.99 · store.epicgames.com/p/hades</pre></div>
+</div>
+
+</div></section>
+<section><div class="mx-auto max-w-6xl px-5 fade-up">
+  <div class="sec-head"><span class="sec-num">04</span><div><h2 class="sec-title">Kode sumber</h2></div></div>
+  <div class="code-wrap">
+  <div class="code-bar"><span>nyx-epic</span><span class="mono" data-stats style="color:var(--muted)">memuat…</span>
+    <button class="copy-btn" data-copy="nyx-epic-pre">salin semua</button></div>
+  <div class="code-scroll"><pre id="nyx-epic-pre" data-src="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-epic.mjs"></pre></div>
+</div>
+<p class="sec-sub" style="margin-top:12px"><a href="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-epic.mjs" download style="color:var(--acid)">unduh nyx-epic.mjs</a> · <a href="https://github.com/Akwds01/nyx-project" style="color:var(--acid)">repo</a></p>
+
+</div></section>
+<section><div class="mx-auto max-w-6xl px-5 fade-up">
+  <div class="sec-head"><span class="sec-num">05</span><div><h2 class="sec-title">Catatan</h2></div></div>
+  <div class="notes"><p>Host <code>store.epicgames.com</code> menolak permintaan tanpa browser (Cloudflare). Yang dipakai <code>launcher.store.epicgames.com/graphql</code>, endpoint yang sama dengan aplikasi Epic Launcher, dan itu terbuka tanpa kunci.</p><p>Harga Epic tidak konsisten bentuknya: untuk Indonesia angkanya rupiah penuh dikali 100 (<code>20699900</code> = Rp206.999), untuk Amerika sen (<code>399</code> = $3.99). <code>fmtPrice</code> kadang null, jadi formatter menebak dari negara.</p><p>Yang belum: <b>klaim otomatis</b> ke akun, <b>daftar pustaka</b>, dan <b>riwayat pesanan</b>. Semuanya butuh login OAuth Epic, dan itu tidak saya kerjakan.</p></div>
+</div></section>
+</main><footer><div class="mx-auto max-w-6xl px-5">
+  <div class="foot">
+    <span class="serif" style="font-size:17px;color:var(--paper)">Akwila Dimas</span>
+    <span class="flex flex-wrap gap-5">
+      <a href="/">proyek</a><a href="/kode.html">berkas</a>
+      <a href="https://github.com/Akwds01">github</a>
+      <a href="https://t.me/nyx_projectss">telegram</a>
+      <a href="https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y">whatsapp</a>
+    </span>
+    <span class="mono">MIT · 2026</span>
+  </div>
+</div></footer>
+</body></html>
