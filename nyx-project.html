@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nyx-project — NYX PROJECT</title>
+<meta name="description" content="nyx-project — CLI open source (MIT) untuk layanan seluler. Modul bima: cek kuota Tri/IOH, katalog paket, beli via QRIS, paket darurat.">
+<meta property="og:title" content="NYX PROJECT — terminal toolkit">
+<meta property="og:description" content="CLI open source untuk layanan seluler. Cek kuota, beli paket via QRIS, paket darurat — langsung dari terminal.">
+<meta name="theme-color" content="#0b0e10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0e10'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%237ce38f' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0e10; --panel:#12161a; --panel-2:#161b20; --line:#242c33;
+    --fg:#e6edf3; --muted:#8b98a5; --accent:#7ce38f; --accent-dim:#2f6b3d;
+    --warn:#e8c468; --mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 32px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .mark{
+    width:38px;height:38px;border:1px solid var(--accent-dim);border-radius:9px;
+    display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:var(--accent);
+    background:linear-gradient(160deg,#132018,#0e1418);
+  }
+  .brand b{font-family:var(--mono);letter-spacing:.14em;font-size:14px;text-transform:uppercase}
+  .brand span{color:var(--muted);font-size:13px}
+  h1{font-family:var(--mono);font-size:clamp(26px,6vw,42px);line-height:1.15;margin:0 0 14px;letter-spacing:-.5px}
+  h1 .dim{color:var(--muted)}
+  .lead{color:var(--muted);max-width:60ch;margin:0 0 22px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .badge{
+    font-family:var(--mono);font-size:12px;padding:4px 9px;border-radius:6px;
+    border:1px solid var(--line);background:var(--panel);color:var(--muted)
+  }
+  .badge.ok{color:var(--accent);border-color:var(--accent-dim)}
+  h2{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  /* tabs + code */
+  .tabs{display:flex;gap:6px;margin-bottom:0}
+  .tab{
+    font-family:var(--mono);font-size:12.5px;padding:8px 13px;border:1px solid var(--line);border-bottom:none;
+    border-radius:8px 8px 0 0;background:var(--panel-2);color:var(--muted);cursor:pointer
+  }
+  .tab[aria-selected="true"]{background:var(--panel);color:var(--fg);border-color:var(--line);box-shadow:inset 0 2px 0 var(--accent)}
+  .codebox{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:0 8px 8px 8px;padding:16px 52px 16px 16px;overflow:auto}
+  .codebox pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.7;white-space:pre;color:#cfe8d4}
+  .codebox .prompt{color:var(--accent)}
+  .copy{
+    position:absolute;top:10px;right:10px;border:1px solid var(--line);background:var(--panel-2);
+    color:var(--muted);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer
+  }
+  .copy:hover{color:var(--fg);border-color:var(--accent-dim)}
+  .copy.done{color:var(--accent);border-color:var(--accent-dim)}
+  /* cards */
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:15px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .card .tag{font-family:var(--mono);font-size:11px;color:var(--accent);display:block;margin-bottom:8px}
+  .card.soon{opacity:.66}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+  td code{font-family:var(--mono);font-size:13px;color:#cfe8d4}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--fg);font-size:14px
+  }
+  .btn:hover{border-color:var(--accent-dim);text-decoration:none}
+  .btn.primary{border-color:var(--accent-dim);background:#12241a;color:var(--accent)}
+  footer{padding:34px 0 60px;color:var(--muted);font-size:13px}
+  footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  .note{border-left:2px solid var(--warn);padding:10px 0 10px 14px;color:var(--muted);font-size:13.5px;margin-top:18px}
+  .kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--panel-2)}
+  @media (max-width:560px){
+    header{padding-top:36px}
+    .codebox pre{font-size:12px}
+    .copy{top:auto;bottom:10px}
+    .codebox{padding-bottom:44px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">N</div>
+      <div>
+        <b>nyx-project</b><br>
+        <span><a href="./">&larr; semua proyek</a></span>
+      </div>
+    </div>
+
+    <h1>Kelola paket &amp; kuota<br><span class="dim">langsung dari terminal.</span></h1>
+    <p class="lead">
+      Satu perintah di terminal, bukan buka aplikasi lalu klik tiga menu.
+      Modul <b>bima</b> sudah jalan untuk nomor Tri: cek pulsa, lihat sisa kuota tiap paket,
+      cari paket di 106 subkategori, bayar lewat QRIS kalau memang mau beli.
+    </p>
+
+    <div class="badges">
+      <span class="badge ok">v1.0.0</span>
+      <span class="badge">MIT License</span>
+      <span class="badge">Node 18+</span>
+      <span class="badge">zero dependency</span>
+      <span class="badge">Linux · macOS · Windows</span>
+    </div>
+
+    <div class="links">
+      <a class="btn primary" href="https://github.com/Akwds01/nyx-project">Buka di GitHub</a>
+      <a class="btn" href="https://github.com/Akwds01/nyx-project/blob/main/CONTRIBUTING.md">Cara berkontribusi</a>
+      <a class="btn" href="https://github.com/Akwds01/nyx-project/releases">Rilis</a>
+    </div>
+  </div>
+</header>
+
+<section id="pasang">
+  <div class="wrap">
+    <h2>Pasang</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-pane="linux">Linux / macOS</button>
+      <button class="tab" role="tab" aria-selected="false" data-pane="win">Windows</button>
+      <button class="tab" role="tab" aria-selected="false" data-pane="manual">Manual</button>
+    </div>
+
+    <div class="codebox">
+      <button class="copy" data-copy="linux">salin</button>
+      <pre data-pane="linux"><span class="prompt">$</span> curl -fsSL https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/install.sh | bash
+<span class="prompt">$</span> nyx login 08xxxxxxxxxx
+<span class="prompt">$</span> nyx verify 123456
+<span class="prompt">$</span> nyx</pre>
+
+      <pre data-pane="win" hidden><span class="prompt">&gt;</span> irm https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/install.ps1 | iex
+<span class="prompt">&gt;</span> nyx login 08xxxxxxxxxx
+<span class="prompt">&gt;</span> nyx verify 123456
+<span class="prompt">&gt;</span> nyx</pre>
+
+      <pre data-pane="manual" hidden><span class="prompt">$</span> git clone https://github.com/Akwds01/nyx-project
+<span class="prompt">$</span> cd nyx-project &amp;&amp; node build.mjs
+<span class="prompt">$</span> node dist/nyx.mjs status</pre>
+    </div>
+    <p class="note">Installer menaruh aplikasi di <code>~/.nyx/nyx.mjs</code> (Windows: <code>%LOCALAPPDATA%\NYX</code>) dan membuat empat perintah: <b>nyx</b>, <b>nusa</b>, <b>bima</b>, <b>tri</b>. Tidak perlu root, tidak perlu npm.</p>
+  </div>
+</section>
+
+<section id="fitur">
+  <div class="wrap">
+    <h2>Yang bisa dilakukan</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">status</span>
+        <h3>Kartu ringkasan</h3>
+        <p>Pulsa, masa aktif, sisa kuota tiap paket, poin BonsTri, dan peringatan kalau ada pinjaman darurat yang belum lunas.</p>
+      </div>
+      <div class="card">
+        <span class="tag">kategori</span>
+        <h3>Katalog 106 subkategori</h3>
+        <p>Happy Harian, Happy Bulanan, ISTIMEWA, Happy 5G, AlwaysOn, roaming 19 negara. Jumlah paket tiap kategori dihitung sekali, lalu disimpan 24 jam.</p>
+      </div>
+      <div class="card">
+        <span class="tag">promo</span>
+        <h3>Penawaran personal</h3>
+        <p>Dua sumber diskon per nomor: personalisasi dan CVM. Di situ paket "Pasti Murah" muncul, padahal katalog utamanya kosong.</p>
+      </div>
+      <div class="card">
+        <span class="tag">beli</span>
+        <h3>Beli via QRIS</h3>
+        <p>Pilih paket, konfirmasi, tagihan QRIS jadi dan link gambar QR langsung tampil. Berlaku 10 menit. Tidak dibayar, tidak ada potongan.</p>
+      </div>
+      <div class="card">
+        <span class="tag">darurat</span>
+        <h3>Paket darurat (SOS)</h3>
+        <p>Empat paket pinjaman kuota waktu pulsa habis. Aktif langsung, tagihannya menyusul.</p>
+      </div>
+      <div class="card">
+        <span class="tag">menu</span>
+        <h3>Mode interaktif</h3>
+        <p>Jalankan <code>nyx</code> saja: banner, login OTP, lalu menu bernomor 1 sampai 11.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="perintah">
+  <div class="wrap">
+    <h2>Perintah utama</h2>
+    <table>
+      <thead><tr><th>Perintah</th><th>Fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>nyx</code></td><td>Menu interaktif (login otomatis kalau belum ada sesi)</td></tr>
+        <tr><td><code>nyx status</code></td><td>Kartu ringkasan akun</td></tr>
+        <tr><td><code>nyx kategori</code></td><td>Daftar subkategori + jumlah paket</td></tr>
+        <tr><td><code>nyx paket &lt;id&gt;</code></td><td>Daftar paket dalam kategori</td></tr>
+        <tr><td><code>nyx promo</code></td><td>Penawaran personal &amp; CVM</td></tr>
+        <tr><td><code>nyx beli &lt;kode&gt;</code></td><td>Buat tagihan QRIS</td></tr>
+        <tr><td><code>nyx darurat</code></td><td>Paket darurat saat pulsa kurang</td></tr>
+        <tr><td><code>nyx about</code> · <code>nyx links</code></td><td>Kredit proyek &amp; tautan kontak</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="modul">
+  <div class="wrap">
+    <h2>Modul</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">aktif</span>
+        <h3>bima — Tri / IOH</h3>
+        <p>Cek kuota, katalog, QRIS, paket darurat, poin BonsTri, promo personal.</p>
+      </div>
+      <div class="card soon">
+        <span class="tag">rencana</span>
+        <h3>tsel — Telkomsel</h3>
+        <p>Client MyTelkomsel sudah diteliti, tinggal disambungkan sebagai modul.</p>
+      </div>
+      <div class="card soon">
+        <span class="tag">rencana</span>
+        <h3>im3 — Indosat</h3>
+        <p>Endpoint myIM3 sudah dipetakan, menyusul sebagai modul terpisah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyek">
+  <div class="wrap">
+    <h2>Proyek lain</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">whatsapp bot</span>
+        <h3>NYX Bot</h3>
+        <p>Bot WhatsApp pribadi. Stiker bersuara, unduh media, kartu menu interaktif.</p>
+      </div>
+      <div class="card">
+        <span class="tag">open source</span>
+        <h3>wa-audiosticker</h3>
+        <p>Audio atau video jadi stiker bersuara native WhatsApp.</p>
+      </div>
+      <div class="card">
+        <span class="tag">open source</span>
+        <h3>xcpt-bot</h3>
+        <p>Kerangka bot WhatsApp berbasis Baileys.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="catatan">
+  <div class="wrap">
+    <h2>Catatan pembuat</h2>
+    <p style="color:var(--muted);max-width:62ch">
+      Saya bikin ini karena malas buka aplikasi cuma untuk cek sisa kuota. Awalnya skrip kecil
+      di Termux, lalu jadi CLI setelah ternyata endpoint-nya bisa dipanggil langsung.
+      Bagian yang paling lama bukan nulis kode, tapi membongkar APK untuk menemukan
+      enkripsi body dan urutan header.
+    </p>
+    <p style="color:var(--muted);max-width:62ch">
+      Saya masih pakai nomor sendiri, jadi kalau kamu menemukan endpoint yang belum tertangani
+      atau paket yang tidak muncul, buka issue di repo. Laporan dari operator atau wilayah lain
+      sangat membantu.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <b style="font-family:var(--mono);letter-spacing:.1em">NYX PROJECT</b><br>
+        MIT © 2026 Akwila Dimas
+      </div>
+      <div class="links">
+        <a class="btn" href="https://github.com/Akwds01">GitHub</a>
+        <a class="btn" href="https://t.me/nyx_projectss">Telegram</a>
+        <a class="btn" href="https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y">WhatsApp</a>
+      </div>
+    </div>
+    <p class="note">Proyek ini memakai endpoint internal aplikasi operator, bukan API resmi. Bisa berubah kapan saja, dan risikonya ada di akun masing-masing. Lisensi MIT hanya menutupi kode, bukan API-nya.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab');
+  var panes = document.querySelectorAll('pre[data-pane]');
+  var copyBtn = document.querySelector('.copy');
+
+  function show(name){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.pane === name)); });
+    panes.forEach(function(p){ p.hidden = p.dataset.pane !== name; });
+    copyBtn.dataset.copy = name;
+    copyBtn.textContent = 'salin';
+    copyBtn.classList.remove('done');
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.dataset.pane); });
+  });
+
+  copyBtn.addEventListener('click', function(){
+    var pane = document.querySelector('pre[data-pane="' + copyBtn.dataset.copy + '"]');
+    var text = pane.innerText.split('\n').map(function(l){ return l.replace(/^\s*[$>]\s*/, ''); }).join('\n');
+    function done(){ copyBtn.textContent = 'tersalin'; copyBtn.classList.add('done'); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
