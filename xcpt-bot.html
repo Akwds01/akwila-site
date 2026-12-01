@@ -22,7 +22,7 @@
     --mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;color-scheme:dark}
+  html{scroll-behavior:smooth;color-scheme:dark;background:#0b0a0f}
   body{
     margin:0;background:var(--ink);color:var(--fg);font:16.5px/1.7 var(--sans);
     -webkit-font-smoothing:antialiased;
@@ -177,6 +177,15 @@
     pre.full{font-size:11px;max-height:none}
     .mini{position:static;display:inline-block;margin-bottom:8px}
   }
+
+  /* scrollbar gelap, warna tema */
+  *{scrollbar-width:thin;scrollbar-color:#2f2a3a #100e16}
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-track{background:#100e16}
+  ::-webkit-scrollbar-thumb{background:#2f2a3a;border-radius:6px;border:3px solid #100e16;min-height:36px}
+  ::-webkit-scrollbar-thumb:hover{background:#463f55}
+  ::-webkit-scrollbar-thumb:active{background:#e3a455}
+  ::-webkit-scrollbar-corner{background:#100e16}
 </style>
 </head>
 <body>
