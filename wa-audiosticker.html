@@ -92,31 +92,31 @@
 
 <footer><div class="wrap"><a href="./">Beranda</a> · <a href="./kode.html">Semua kode</a> · <a href="https://github.com/Akwds01">GitHub</a></div></footer>
 <script>
-(function(){{
+(function(){
   var pre = document.getElementById('full-code');
   if (!pre) return;
   var stats = document.getElementById('code-stats');
-  fetch(pre.dataset.src, {{cache:'no-store'}})
-    .then(function(r){{ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }})
-    .then(function(t){{
+  fetch(pre.dataset.src, {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+    .then(function(t){
       pre.textContent = t;
       var n = t.split('\n').length;
       stats.textContent = n + ' baris · ' + (t.length/1024).toFixed(1) + ' KB · utuh, tanpa dipotong';
-    }})
-    .catch(function(){{
+    })
+    .catch(function(){
       pre.textContent = '// gagal memuat kode di sini.\n// pakai tautan unduh di bawah atau buka versi GitHub.';
       stats.textContent = 'kode tidak dapat dimuat';
-    }});
-  document.querySelectorAll('[data-copy-pre]').forEach(function(b){{
-    b.addEventListener('click', function(){{
+    });
+  document.querySelectorAll('[data-copy-pre]').forEach(function(b){
+    b.addEventListener('click', function(){
       var text = pre.textContent;
-      function done(){{ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){{ b.textContent='salin semua'; b.classList.remove('done'); }},2000); }}
-      if (navigator.clipboard) {{ navigator.clipboard.writeText(text).then(done, fb); }} else {{ fb(); }}
-      function fb(){{ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
-        try{{document.execCommand('copy');done();}}catch(e){{}} document.body.removeChild(ta); }}
-    }});
-  }});
-}})();
+      function done(){ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){ b.textContent='salin semua'; b.classList.remove('done'); },2000); }
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
+      function fb(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+        try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(ta); }
+    });
+  });
+})();
 </script>
 </body>
 </body>
