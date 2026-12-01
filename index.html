@@ -62,6 +62,14 @@
     header{padding-top:38px}
     pre.snip{max-height:none;font-size:11px}
   }
+  /* VS Code Dark+ */
+  .tk-c{color:#6A9955;font-style:italic}
+  .tk-s{color:#CE9178}
+  .tk-n{color:#B5CEA8}
+  .tk-k{color:#C586C0}
+  .tk-l{color:#569CD6}
+  .tk-f{color:#DCDCAA}
+  .tk-t{color:#4EC9B0}
 </style>
 </head>
 <body>
@@ -181,5 +189,42 @@ document.querySelectorAll('[data-copy-pre]').forEach(function(b){
   });
 });
 </script>
+<script>
+/* highlighter ringan: VS Code Dark+ palette, tanpa library */
+(function(){
+  var KW = 'as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|finally|for|from|get|if|import|in|instanceof|let|new|of|return|set|static|switch|throw|try|typeof|var|void|while|yield';
+  var LIT = 'true|false|null|undefined|this|NaN|Infinity';
+  var re = new RegExp(
+    '(\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*)' +        // 1 komentar
+    '|(`(?:\\\\.|[^`\\\\])*`|"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\')' + // 2 string
+    '|(\\b0[xX][0-9a-fA-F]+\\b|\\b\\d[\\d_]*\\.?[\\d_]*(?:[eE][+-]?\\d+)?\\b)' + // 3 angka
+    '|\\b(' + KW + ')\\b' +                        // 4 keyword
+    '|\\b(' + LIT + ')\\b' +                       // 5 literal
+    '|\\b([A-Za-z_$][\\w$]*)(?=\\s*\\()' +         // 6 nama fungsi
+    '|\\b([A-Z][A-Za-z0-9_]*)\\b',                 // 7 kelas/konstanta
+    'g');
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  window.__hl = function(pre, text){
+    var src = (text === undefined) ? pre.textContent : text;
+    var out = '', last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(src)) !== null) {
+      if (m.index > last) out += esc(src.slice(last, m.index));
+      var cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : m[4] ? 'k' : m[5] ? 'l' : m[6] ? 'f' : 't';
+      out += '<span class="tk-' + cls + '">' + esc(m[0]) + '</span>';
+      last = m.index + m[0].length;
+    }
+    out += esc(src.slice(last));
+    pre.innerHTML = out;
+    pre.dataset.hl = '1';
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('pre.code, pre.snip').forEach(function(p){
+      if (!p.dataset.hl && !p.dataset.src) window.__hl(p);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
