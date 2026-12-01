@@ -5,179 +5,212 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akwila Dimas — proyek</title>
 <meta name="description" content="Kumpulan proyek kecil yang saya bangun sendiri: CLI layanan seluler, bot WhatsApp, alat stiker. Semua open source.">
-<meta name="theme-color" content="#0b0e10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0e10'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='17' font-weight='700' fill='%237ce38f' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0a0f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23e3a455' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#0b0e10; --panel:#12161a; --panel-2:#161b20; --line:#242c33;
-    --fg:#e6edf3; --muted:#8b98a5; --accent:#7ce38f; --accent-dim:#2f6b3d;
+    --ink:#0b0a0f;
+    --panel:#131118;
+    --panel2:#191721;
+    --line:#2a2634;
+    --fg:#efeae2;
+    --muted:#9c93a8;
+    --amber:#e3a455;
+    --amber-dim:#6f5330;
+    --teal:#79a8a0;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);
-       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
-  header{padding:56px 0 30px}
-  .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-  .mark{width:36px;height:36px;border:1px solid var(--accent-dim);border-radius:9px;display:grid;place-items:center;
-        font-family:var(--mono);font-weight:700;color:var(--accent);background:linear-gradient(160deg,#132018,#0e1418)}
-  .brand b{font-family:var(--mono);letter-spacing:.12em;font-size:13px;text-transform:uppercase}
-  .brand span{color:var(--muted);font-size:13px}
-  h1{font-size:clamp(21px,4.4vw,29px);line-height:1.4;margin:0 0 14px;font-weight:600;letter-spacing:-.2px}
-  .lead{color:var(--muted);max-width:58ch;margin:0}
-  .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:18px}
-  .meta span{color:var(--fg)}
-  h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-     margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-  main{padding:8px 0 40px}
-  .proj{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px;margin-bottom:16px;
-        display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
-  .proj h3{margin:0 0 4px;font-size:17px}
-  .proj h3 a{color:var(--fg)} .proj h3 a:hover{color:var(--accent);text-decoration:none}
-  .proj p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
-  .chip{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid var(--accent-dim);
-        border-radius:5px;padding:2px 6px;margin-right:6px}
-  .chip.dim{color:var(--muted);border-color:var(--line)}
-  .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
-       color:var(--muted);display:block;margin:0 0 6px}
-  pre.snip{margin:0;background:#0d1114;border:1px solid var(--line);border-radius:9px;padding:11px 12px;
-           font-family:var(--mono);font-size:11.5px;line-height:1.62;color:#cfe8d4;overflow:auto;max-height:220px}
-  pre.snip + .lbl{margin-top:12px}
-  pre.snip .c{color:#6f7d8a}
-  pre.snip .p{color:var(--accent)}
-  pre.snip .k{color:#8fc8ff}
-  pre.snip .s{color:#e8c468}
-  .more{font-size:13.5px;font-family:var(--mono)}
-  .kodewrap{position:relative}
-  .kodewrap .mini{position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:10.5px;
-    padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:#161b20;color:var(--muted);cursor:pointer}
-  .kodewrap .mini:hover{color:var(--fg);border-color:var(--accent-dim)}
-  .kodewrap .mini.done{color:var(--accent);border-color:var(--accent-dim)}
-  footer{padding:26px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-  footer .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
-  @media (max-width:700px){
-    .proj{grid-template-columns:1fr;padding:18px}
-    header{padding-top:38px}
-    pre.snip{max-height:none;font-size:11px}
+  html{scroll-behavior:smooth;color-scheme:dark}
+  body{
+    margin:0;background:var(--ink);color:var(--fg);font:16.5px/1.7 var(--sans);
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(1000px 460px at 12% -12%,rgba(227,164,85,.05),transparent 72%);
   }
-  /* VS Code Dark+ */
-  .tk-c{color:#6A9955;font-style:italic}
-  .tk-s{color:#CE9178}
-  .tk-n{color:#B5CEA8}
-  .tk-k{color:#C586C0}
-  .tk-l{color:#569CD6}
-  .tk-f{color:#DCDCAA}
-  .tk-t{color:#4EC9B0}
-  .tk-p{color:#7ce38f;font-weight:600}
-  .tk-fl{color:#9CDCFE}
+  a{color:var(--amber);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
 
-  /* scrollbar gelap (Chromium/WebKit + Firefox) */
-  :root{color-scheme:dark}
-  *{scrollbar-width:thin;scrollbar-color:#2b3540 #0d1114}
-  ::-webkit-scrollbar{width:10px;height:10px}
-  ::-webkit-scrollbar-track{background:#0d1114}
-  ::-webkit-scrollbar-thumb{background:#2b3540;border-radius:6px;border:2px solid #0d1114}
-  ::-webkit-scrollbar-thumb:hover{background:#3d4a58}
-  ::-webkit-scrollbar-corner{background:#0d1114}
+  header{padding:62px 0 40px}
+  .brand{display:flex;align-items:baseline;gap:14px;margin-bottom:32px}
+  .brand .glyph{font:600 22px/1 var(--serif);color:var(--amber);border-bottom:2px solid var(--amber-dim);padding-bottom:2px}
+  .brand b{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  h1{
+    font-family:var(--serif);font-weight:500;letter-spacing:-.015em;
+    font-size:clamp(27px,5.4vw,42px);line-height:1.16;margin:0 0 18px;max-width:22ch;
+  }
+  h1 em{font-style:italic;color:var(--amber)}
+  .lead{max-width:56ch;color:var(--muted);margin:0 0 20px}
+  .lead b{color:var(--fg);font-weight:600}
+  .marks{display:flex;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .marks span{padding:0 12px;border-left:1px solid var(--line)}
+  .marks span:first-child{padding-left:0;border-left:0}
+
+  h2{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--amber);font-weight:500;margin:0 0 8px;position:relative;padding-bottom:10px;
+  }
+  h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--amber-dim);transition:width .8s ease}
+  section.in h2::after{width:52px}
+
+  main{padding:6px 0 30px}
+  .list{margin:22px 0 0;padding:0;list-style:none}
+
+  .proj{
+    display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,.95fr);
+    gap:22px;padding:26px 0;border-top:1px solid var(--line);align-items:start;
+  }
+  .proj:last-child{border-bottom:1px solid var(--line)}
+  .num{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding-top:8px}
+  .proj h3{
+    font-family:var(--serif);font-weight:500;font-size:23px;margin:0 0 6px;letter-spacing:-.01em;
+  }
+  .proj h3 a{color:var(--fg)}
+  .proj h3 a:hover{color:var(--amber);text-decoration:none}
+  .proj .desc{margin:0 0 10px;color:var(--muted);font-size:15px;max-width:46ch}
+  .proj .desc b{color:var(--fg);font-weight:600}
+  .meta{font-family:var(--mono);font-size:11px;color:var(--muted);margin:0}
+  .meta i{font-style:normal;color:var(--amber)}
+  .meta .sep{color:var(--line);margin:0 7px}
+
+  pre.snip{
+    margin:0;background:#100e16;border:1px solid var(--line);padding:13px 14px;
+    font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#dcd4c9;overflow:auto;max-height:190px;
+  }
+  .pp{color:var(--amber)}
+  .cmm{color:#6d7a68;font-style:italic}
+  .fl{color:#9ec6d8}
+
+  .go{
+    display:inline-block;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--muted);
+    transition:color .2s,transform .2s;
+  }
+  .go:hover{color:var(--amber);text-decoration:none;transform:translateX(3px)}
+
+  footer{padding:34px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:10px}
+  footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:baseline}
+  footer .sig{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:15px}
+
+  .rise{animation:rise .62s cubic-bezier(.22,.7,.24,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  header .brand{animation-delay:.02s} header h1{animation-delay:.09s}
+  header .lead{animation-delay:.17s} header .marks{animation-delay:.23s}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.7,.24,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .rise,.reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+    h2::after{transition:none;width:52px}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:720px){
+    header{padding-top:44px}
+    .proj{grid-template-columns:26px minmax(0,1fr);gap:14px}
+    .proj pre{grid-column:1 / -1;max-height:none;font-size:11px;margin-top:4px}
+    .proj h3{font-size:20px}
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <div class="brand">
-      <div class="mark">A</div>
-      <div>
-        <b>Akwila Dimas</b><br>
-        <span>proyek pribadi, kebanyakan tool terminal</span>
-      </div>
+    <div class="brand rise">
+      <span class="glyph">A</span>
+      <b>akwila</b>
+      <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">proyek</span>
     </div>
 
-    <h1>Hal-hal kecil yang saya bangun karena butuh, lalu saya rilis supaya orang lain tidak perlu bongkar ulang.</h1>
-    <p class="lead">Mayoritas berurusan dengan terminal dan WhatsApp. Semuanya open source, tanpa dependency kalau bisa.</p>
-    <p class="meta">Tinggal di Indonesia · <span>4 proyek</span> · lisensi MIT</p>
+    <h1 class="rise">Hal kecil yang saya bangun karena butuh,<br><em>lalu saya rilis.</em></h1>
+
+    <p class="lead rise">
+      Kebanyakan berurusan dengan terminal dan WhatsApp. <b>Semuanya open source</b>,
+      tanpa dependency kalau bisa, dan tidak saya jual.
+    </p>
+
+    <div class="marks rise">
+      <span>4 proyek</span><span>MIT</span><span>Indonesia</span><span>dibuat 2026</span>
+    </div>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-    <h2>Proyek</h2>
+    <section id="daftar">
+      <h2>Proyek</h2>
+      <ul class="list">
 
-    <article class="proj">
-      <div>
-        <h3><a href="./nyx-project.html">nyx-project</a></h3>
-        <p>CLI untuk layanan seluler. Modul pertama Bima+ (Tri/IOH): cek pulsa, katalog 106 subkategori, beli paket lewat QRIS, paket darurat. Node 18+, tanpa dependency.</p>
-        <span class="chip">aktif</span><span class="chip dim">MIT</span><span class="chip dim">v1.0.0</span>
-        <p style="margin-top:12px"><a class="more" href="./nyx-project.html">detail &rarr;</a></p>
-      </div>
-      <div>
-        <span class="lbl">pasang</span>
-        <pre class="snip"><span class="c"># Linux / macOS</span>
-<span class="p">$</span> curl -fsSL .../install.sh | bash
-<span class="p">$</span> nyx login 08xxxxxxxxxx
-<span class="p">$</span> nyx paket 2383
-<span class="p">$</span> nyx beli 2657</pre>
-      </div>
-    </article>
+        <li class="proj reveal">
+          <span class="num">01</span>
+          <div>
+            <h3><a href="./nyx-project.html">nyx-project</a></h3>
+            <p class="desc">CLI layanan seluler. Modul Bima+ (Tri/IOH): pulsa, 106 subkategori paket, beli lewat QRIS, paket darurat. <b>Satu file, 64 KB, tanpa npm.</b></p>
+            <p class="meta"><i>aktif</i><span class="sep">/</span>MIT<span class="sep">/</span>v1.0.0<span class="sep">/</span>Node 18+</p>
+            <a class="go" href="./nyx-project.html">buka &rarr;</a>
+          </div>
+          <pre class="snip"><span class="cmm"># Linux / macOS</span>
+<span class="pp">$</span> curl -fsSL .../install.sh | bash
+<span class="pp">$</span> nyx login 08xxxxxxxxxx
+<span class="pp">$</span> nyx paket 2383
+<span class="pp">$</span> nyx beli 2657</pre>
+        </li>
 
-    <article class="proj">
-      <div>
-        <h3><a href="./wa-audiosticker.html">wa-audiosticker</a></h3>
-        <p>Bot WhatsApp untuk stiker bersuara. Audio atau video dikirim, keluar jadi stiker dengan suara asli. Ada jalur cadangan kalau pengunduh utama kena limit.</p>
-        <span class="chip">aktif</span><span class="chip dim">MIT</span><span class="chip dim">Baileys</span>
-        <p style="margin-top:12px"><a class="more" href="./wa-audiosticker.html">detail &rarr;</a></p>
-      </div>
-      <div>
-        <span class="lbl">pasang</span>
-        <pre class="snip"><span class="c"># kirim ke bot</span>
-<span class="p">&gt;</span> .as &lt;url-video&gt;
-<span class="p">&gt;</span> .as   (balas audio/video)
+        <li class="proj reveal">
+          <span class="num">02</span>
+          <div>
+            <h3><a href="./wa-audiosticker.html">wa-audiosticker</a></h3>
+            <p class="desc">Stiker WhatsApp yang bersuara. Kirim audio atau video, keluar jadi stiker dengan suara asli. Ada jalur cadangan kalau pengunduh utama kena limit.</p>
+            <p class="meta"><i>aktif</i><span class="sep">/</span>MIT<span class="sep">/</span>Baileys</p>
+            <a class="go" href="./wa-audiosticker.html">buka &rarr;</a>
+          </div>
+          <pre class="snip"><span class="cmm"># kirim ke bot</span>
+<span class="pp">&gt;</span> .as &lt;url-video&gt;
+<span class="pp">&gt;</span> .as   <span class="cmm">(balas audio/video)</span></pre>
+        </li>
 
-<span class="c"># hasil: stiker .webp bersuara</span></pre>
-      </div>
-    </article>
+        <li class="proj reveal">
+          <span class="num">03</span>
+          <div>
+            <h3><a href="./xcpt-bot.html">xcpt-bot</a></h3>
+            <p class="desc">Kerangka bot WhatsApp berbasis Baileys yang saya pakai berulang. Plugin di satu folder, hot reload, log ringkas.</p>
+            <p class="meta"><i>aktif</i><span class="sep">/</span>MIT<span class="sep">/</span>Node</p>
+            <a class="go" href="./xcpt-bot.html">buka &rarr;</a>
+          </div>
+          <pre class="snip"><span class="pp">$</span> git clone .../xcpt-bot
+<span class="pp">$</span> npm install
+<span class="pp">$</span> node main.js
 
-    <article class="proj">
-      <div>
-        <h3><a href="./xcpt-bot.html">xcpt-bot</a></h3>
-        <p>Kerangka bot WhatsApp berbasis Baileys yang saya pakai berulang. Plugin ditaruh di satu folder, hot reload, log ringkas.</p>
-        <span class="chip">aktif</span><span class="chip dim">MIT</span><span class="chip dim">Node</span>
-        <p style="margin-top:12px"><a class="more" href="./xcpt-bot.html">detail &rarr;</a></p>
-      </div>
-      <div>
-        <span class="lbl">pasang</span>
-        <pre class="snip"><span class="p">$</span> git clone .../xcpt-bot
-<span class="p">$</span> npm install
-<span class="p">$</span> node main.js
+<span class="cmm"># plugin baru: plugins/nama.js</span></pre>
+        </li>
 
-<span class="c"># plugin baru: plugins/nama.js</span></pre>
-      </div>
-    </article>
+        <li class="proj reveal">
+          <span class="num">04</span>
+          <div>
+            <h3><a href="./nyx-bot.html">nyx-bot</a></h3>
+            <p class="desc">Bot pribadi yang saya pakai harian: stiker, unduh media, kartu menu. Repo privat karena menyimpan konfigurasi nomor.</p>
+            <p class="meta"><i>privat</i><span class="sep">/</span>internal<span class="sep">/</span>Baileys</p>
+            <a class="go" href="./nyx-bot.html">buka &rarr;</a>
+          </div>
+          <pre class="snip"><span class="pp">&gt;</span> .brat halo dunia
+<span class="pp">&gt;</span> .menuxcpt
+<span class="pp">&gt;</span> .dl &lt;url&gt;</pre>
+        </li>
 
-    <article class="proj">
-      <div>
-        <h3><a href="./nyx-bot.html">nyx-bot</a></h3>
-        <p>Bot WhatsApp pribadi: stiker bersuara, unduh media, kartu menu interaktif. Repo privat karena berisi konfigurasi nomor sendiri.</p>
-        <span class="chip dim">privat</span><span class="chip dim">internal</span>
-        <p style="margin-top:12px"><a class="more" href="./nyx-bot.html">detail &rarr;</a></p>
-      </div>
-      <div>
-        <span class="lbl">pasang</span>
-        <pre class="snip"><span class="p">&gt;</span> .brat halo dunia
-<span class="p">&gt;</span> .menuxcpt
-<span class="p">&gt;</span> .dl &lt;url&gt;</pre>
-      </div>
-    </article>
+      </ul>
+    </section>
   </div>
 </main>
 
 <footer>
   <div class="wrap row">
-    <div>MIT © 2026 Akwila Dimas</div>
     <div>
-      <a href="./kode.html">Kode sumber</a> ·
+      <span class="sig">akwila.my.id</span><br>
+      MIT © 2026 Akwila Dimas
+    </div>
+    <div>
+      <a href="./kode.html">kode sumber</a> ·
       <a href="https://github.com/Akwds01">GitHub</a> ·
       <a href="https://t.me/nyx_projectss">Telegram</a> ·
       <a href="https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y">WhatsApp</a>
@@ -186,69 +219,22 @@
 </footer>
 
 <script>
-document.querySelectorAll('[data-copy-pre]').forEach(function(b){
-  b.addEventListener('click', function(){
-    var pre = b.parentElement.querySelector('pre');
-    var text = pre.innerText;
-    function done(){ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){ b.textContent='salin'; b.classList.remove('done'); }, 2000); }
-    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
-    function fb(){
-      var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
-      try{document.execCommand('copy');done();}catch(e){}
-      document.body.removeChild(ta);
-    }
-  });
-});
-</script>
-<script>
-/* highlighter ringan: VS Code Dark+ palette, tanpa library */
 (function(){
-  var KW = 'as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|finally|for|from|get|if|import|in|instanceof|let|new|of|return|set|static|switch|throw|try|typeof|var|void|while|yield';
-  var LIT = 'true|false|null|undefined|this|NaN|Infinity';
-  var re = new RegExp(
-    '(\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*)' +        // 1 komentar
-    '|(`(?:\\\\.|[^`\\\\])*`|"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\')' + // 2 string
-    '|(\\b0[xX][0-9a-fA-F]+\\b|\\b\\d[\\d_]*\\.?[\\d_]*(?:[eE][+-]?\\d+)?\\b)' + // 3 angka
-    '|\\b(' + KW + ')\\b' +                        // 4 keyword
-    '|\\b(' + LIT + ')\\b' +                       // 5 literal
-    '|\\b([A-Za-z_$][\\w$]*)(?=\\s*\\()' +         // 6 nama fungsi
-    '|\\b([A-Z][A-Za-z0-9_]*)\\b',                 // 7 kelas/konstanta
-    'g');
-  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  window.__hl = function(pre, text){
-    var src = (text === undefined) ? pre.textContent : text;
-    var isShell = /(^|\n)\s*[$>]\s/.test(src) && !/\b(function|const|let|import|export)\b/.test(src);
-    if (isShell) {
-      var html = src.split('\n').map(function(line){
-        var h = esc(line);
-        h = h.replace(/^(\s*)([$]|&gt;)/, '$1<span class="tk-p">$2</span>');
-        h = h.replace(/(^|\s)(#[^\n]*)$/, '$1<span class="tk-c">$2</span>');
-        h = h.replace(/(\s)(--?[A-Za-z][\w-]*)/g, '$1<span class="tk-fl">$2</span>');
-        return h;
-      }).join('\n');
-      pre.innerHTML = html;
-      pre.dataset.hl = '1';
-      return;
-    }
-    var out = '', last = 0, m;
-    re.lastIndex = 0;
-    while ((m = re.exec(src)) !== null) {
-      if (m.index > last) out += esc(src.slice(last, m.index));
-      var cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : m[4] ? 'k' : m[5] ? 'l' : m[6] ? 'f' : 't';
-      out += '<span class="tk-' + cls + '">' + esc(m[0]) + '</span>';
-      last = m.index + m[0].length;
-    }
-    out += esc(src.slice(last));
-    pre.innerHTML = out;
-    pre.dataset.hl = '1';
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('pre.code, pre.snip').forEach(function(p){
-      if (!p.dataset.hl && !p.dataset.src) window.__hl(p);
+  var els = document.querySelectorAll('.reveal');
+  var secs = document.querySelectorAll('section');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function(e){ e.classList.add('in'); });
+    secs.forEach(function(s){ s.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
     });
-  });
+  }, { threshold: 0.14, rootMargin: '0px 0px -36px 0px' });
+  els.forEach(function(e){ io.observe(e); });
+  secs.forEach(function(s){ io.observe(s); });
 })();
 </script>
-
 </body>
 </html>
