@@ -64,7 +64,15 @@
     padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:#161b20;color:var(--muted);cursor:pointer}
   .kodewrap .mini:hover{color:var(--fg);border-color:var(--accent-dim)}
   .kodewrap .mini.done{color:var(--accent);border-color:var(--accent-dim)}
+  pre.snip.full{max-height:520px;font-size:11px;line-height:1.55}
+  .kodewrap{position:relative}
+  .kodewrap .mini{position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:10.5px;
+    padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:#161b20;color:var(--muted);cursor:pointer;z-index:2}
+  .kodewrap .mini:hover{color:var(--fg);border-color:var(--accent-dim)}
+  .kodewrap .mini.done{color:var(--accent);border-color:var(--accent-dim)}
+  .stats{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
   .src-links{font-family:var(--mono);font-size:12px;color:var(--muted);margin:8px 0 0}
+
   .copy{
     position:absolute;top:10px;right:10px;border:1px solid var(--line);background:var(--panel-2);
     color:var(--muted);font-family:var(--mono);font-size:11px;padding:5px 8px;border-radius:6px;cursor:pointer
@@ -174,46 +182,15 @@
 <section id="kode">
   <div class="wrap">
     <h2>Kode sumber</h2>
-
-    <span class="lbl">lib/bima.mjs · beli paket</span>
-    <div class="kodewrap"><button class="mini" data-copy-pre>salin</button><pre class="snip" id="bima-buy"><span class="k">async</span> buyQris(opts) {
-  <span class="k">const</span> body = <span class="k">this</span>.qrisBodyPlain(opts);
-  <span class="k">const</span> j = <span class="k">await</span> <span class="k">this</span>.post(ENDPOINTS.initiatePayment,
-    encryptGcm(JSON.stringify(body)));
-  <span class="k">const</span> d = j.data?.SendPaymentResp ?? j.data;
-  <span class="k">if</span> (!d?.actionData) <span class="k">throw new</span> BimaError(<span class="s">'Tanpa payload QRIS'</span>);
-  <span class="k">return</span> { transid: d.uniqueTransactionCode, amount: d.amount,
-           imageUrl: qrisImageUrl(d.actionData) };
-}</pre></div>
-    <p class="src-links">
-      <a href="./src/bima.mjs" download>unduh bima.mjs (25 KB)</a> ·
-      <a href="https://github.com/Akwds01/nyx-project/blob/main/lib/bima.mjs">lihat di GitHub</a> ·
-      <a href="./kode.html#bima-mjs">semua file</a>
-    </p>
-
-    <span class="lbl" style="margin-top:18px">lib/bima.mjs · enkripsi body</span>
-    <div class="kodewrap"><button class="mini" data-copy-pre>salin</button><pre class="snip" id="bima-enc"><span class="k">export const</span> encryptGcm = (plain) => {
-  <span class="k">const</span> iv = Buffer.from(AES_IV, <span class="s">'utf8'</span>);
-  <span class="k">const</span> c = crypto.createCipheriv(<span class="s">'aes-256-gcm'</span>,
-    Buffer.from(AES_KEY, <span class="s">'utf8'</span>), iv);
-  <span class="k">const</span> out = Buffer.concat([c.update(plain, <span class="s">'utf8'</span>), c.final()]);
-  <span class="k">return</span> Buffer.concat([out, c.getAuthTag()]).toString(<span class="s">'base64'</span>);
-};</pre></div>
-    <p class="src-links"><a href="./src/bima.mjs" download>unduh file lengkap</a></p>
-
-    <h3 style="font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px">Satu file, tanpa dependency</h3>
-    <p style="color:var(--muted);max-width:60ch;margin:0 0 10px">
-      Seluruh aplikasi sudah dibundel jadi satu file: <code>nyx.mjs</code>, 64 KB, tanpa <code>node_modules</code>.
-      Unduh, lalu jalankan dengan Node 18+. Tidak perlu git, tidak perlu npm.
-    </p>
-    <pre class="snip" style="margin:0 0 10px"><span class="p">$</span> curl -O https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx.mjs
-<span class="p">$</span> node nyx.mjs login 08xxxxxxxxxx
-<span class="p">$</span> node nyx.mjs status
-<span class="p">$</span> node nyx.mjs          <span class="c"># menu interaktif</span></pre>
-    <p class="src-links">
-      <a href="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx.mjs" download>unduh nyx.mjs (64 KB)</a> ·
-      <a href="https://github.com/Akwds01/nyx-project/blob/main/dist/nyx.mjs">versi repo</a>
-    </p>
+    <span class="lbl">nyx.mjs · seluruh aplikasi dalam satu file</span>
+    <p class="stats" id="code-stats">memuat kode…</p>
+    <div class="kodewrap">
+      <button class="mini" data-copy-pre>salin semua</button>
+      <pre class="snip full" id="full-code" data-src="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx.mjs">// memuat…</pre>
+    </div>
+    <p class="src-links"><a href="https://github.com/Akwds01/nyx-project/blob/main/dist/nyx.mjs">lihat di GitHub</a> · <a href="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx.mjs" download>unduh file</a> ·
+      <a href="https://github.com/Akwds01" target="_blank" rel="noopener">GitHub</a></p>
+    <p style="color:var(--muted);font-size:13.5px;max-width:62ch;margin-top:14px">Kode di atas dimuat langsung dari file yang dipakai installer: library API, mode interaktif, kredit, dan semua perintah. Simpan sebagai <code>nyx.mjs</code>, jalankan <code>node nyx.mjs</code>.</p>
   </div>
 </section>
 
@@ -392,16 +369,32 @@
 })();
 </script>
 <script>
-document.querySelectorAll('[data-copy-pre]').forEach(function(b){
-  b.addEventListener('click', function(){
-    var pre = b.parentElement.querySelector('pre');
-    var text = pre.innerText;
-    function done(){ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){ b.textContent='salin'; b.classList.remove('done'); },2000); }
-    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
-    function fb(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
-      try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(ta); }
-  });
-});
+(function(){{
+  var pre = document.getElementById('full-code');
+  if (!pre) return;
+  var stats = document.getElementById('code-stats');
+  fetch(pre.dataset.src, {{cache:'no-store'}})
+    .then(function(r){{ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }})
+    .then(function(t){{
+      pre.textContent = t;
+      var n = t.split('\n').length;
+      stats.textContent = n + ' baris · ' + (t.length/1024).toFixed(1) + ' KB · utuh, tanpa dipotong';
+    }})
+    .catch(function(){{
+      pre.textContent = '// gagal memuat kode di sini.\n// pakai tautan unduh di bawah atau buka versi GitHub.';
+      stats.textContent = 'kode tidak dapat dimuat';
+    }});
+  document.querySelectorAll('[data-copy-pre]').forEach(function(b){{
+    b.addEventListener('click', function(){{
+      var text = pre.textContent;
+      function done(){{ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){{ b.textContent='salin semua'; b.classList.remove('done'); }},2000); }}
+      if (navigator.clipboard) {{ navigator.clipboard.writeText(text).then(done, fb); }} else {{ fb(); }}
+      function fb(){{ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+        try{{document.execCommand('copy');done();}}catch(e){{}} document.body.removeChild(ta); }}
+    }});
+  }});
+}})();
 </script>
+</body>
 </body>
 </html>

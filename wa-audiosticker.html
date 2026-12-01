@@ -36,7 +36,15 @@
   .kodewrap .mini{position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:10.5px;
     padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:#161b20;color:var(--muted);cursor:pointer}
   .kodewrap .mini.done{color:var(--accent);border-color:var(--accent-dim)}
+  pre.snip.full{max-height:520px;font-size:11px;line-height:1.55}
+  .kodewrap{position:relative}
+  .kodewrap .mini{position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:10.5px;
+    padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:#161b20;color:var(--muted);cursor:pointer;z-index:2}
+  .kodewrap .mini:hover{color:var(--fg);border-color:var(--accent-dim)}
+  .kodewrap .mini.done{color:var(--accent);border-color:var(--accent-dim)}
+  .stats{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
   .src-links{font-family:var(--mono);font-size:12px;color:var(--muted);margin:8px 0 0}
+
   footer{padding:24px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -71,42 +79,45 @@
 <section>
   <div class="wrap">
     <h2>Kode sumber</h2>
-    <span class="lbl">features/audiosticker-native.js · EXIF stiker</span>
-    <div class="kodewrap"><button class="mini" data-copy-pre>salin</button><pre class="snip"><span class="k">async function</span> addExif(webpBuf) {
-  <span class="k">try</span> {
-    <span class="k">const</span> img = <span class="k">new</span> webpmux.Image();
-    <span class="k">await</span> img.load(webpBuf);
-    <span class="k">const</span> st = getSticker();
-    <span class="k">const</span> json = {
-      <span class="s">"sticker-pack-id"</span>: randomBytes(32).toString(<span class="s">"hex"</span>),
-      <span class="s">"sticker-pack-name"</span>: st.pack,
-      <span class="s">"sticker-pack-publisher"</span>: st.author,
-      emojis: [<span class="s">""</span>],
-    };
-    <span class="c">// 22 byte header EXIF + payload JSON</span>
-    <span class="k">const</span> exif = Buffer.concat([exifAttr, jsonBuffer]);
-    exif.writeUIntLE(jsonBuffer.length, 14, 4);
-    img.exif = exif;
-    <span class="k">return await</span> img.save(<span class="k">null</span>);
-  } <span class="k">catch</span> {
-    <span class="k">return</span> webpBuf;  <span class="c">// gagal exif → teruskan tanpa exif</span>
-  }
-}</pre></div>
-    <p class="src-links"><a href="./src/audiosticker-native.js" download>unduh file lengkap (12 KB)</a> · <a href="https://github.com/Akwds01/wa-audiosticker/blob/main/features/audiosticker-native.js">GitHub</a> · <a href="./kode.html#audiosticker-native-js">semua file</a></p>
+    <span class="lbl">features/audiosticker-native.js · file utuh</span>
+    <p class="stats" id="code-stats">memuat kode…</p>
+    <div class="kodewrap">
+      <button class="mini" data-copy-pre>salin semua</button>
+      <pre class="snip full" id="full-code" data-src="src/audiosticker-native.js">// memuat…</pre>
+    </div>
+    <p class="src-links"><a href="https://github.com/Akwds01/wa-audiosticker">repo</a> · <a href="src/audiosticker-native.js" download>unduh file</a> ·
+      <a href="https://github.com/Akwds01" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </section>
 
 <footer><div class="wrap"><a href="./">Beranda</a> · <a href="./kode.html">Semua kode</a> · <a href="https://github.com/Akwds01">GitHub</a></div></footer>
 <script>
-document.querySelectorAll('[data-copy-pre]').forEach(function(b){
-  b.addEventListener('click', function(){
-    var text = b.parentElement.querySelector('pre').innerText;
-    function done(){ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){ b.textContent='salin'; b.classList.remove('done'); },2000); }
-    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
-    function fb(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
-      try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(ta); }
-  });
-});
+(function(){{
+  var pre = document.getElementById('full-code');
+  if (!pre) return;
+  var stats = document.getElementById('code-stats');
+  fetch(pre.dataset.src, {{cache:'no-store'}})
+    .then(function(r){{ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }})
+    .then(function(t){{
+      pre.textContent = t;
+      var n = t.split('\n').length;
+      stats.textContent = n + ' baris · ' + (t.length/1024).toFixed(1) + ' KB · utuh, tanpa dipotong';
+    }})
+    .catch(function(){{
+      pre.textContent = '// gagal memuat kode di sini.\n// pakai tautan unduh di bawah atau buka versi GitHub.';
+      stats.textContent = 'kode tidak dapat dimuat';
+    }});
+  document.querySelectorAll('[data-copy-pre]').forEach(function(b){{
+    b.addEventListener('click', function(){{
+      var text = pre.textContent;
+      function done(){{ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){{ b.textContent='salin semua'; b.classList.remove('done'); }},2000); }}
+      if (navigator.clipboard) {{ navigator.clipboard.writeText(text).then(done, fb); }} else {{ fb(); }}
+      function fb(){{ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+        try{{document.execCommand('copy');done();}}catch(e){{}} document.body.removeChild(ta); }}
+    }});
+  }});
+}})();
 </script>
+</body>
 </body>
 </html>
