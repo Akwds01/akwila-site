@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nyx-project — NYX PROJECT</title>
-<meta name="description" content="nyx-project — CLI open source (MIT) untuk layanan seluler. Modul bima: cek kuota Tri/IOH, katalog paket, beli via QRIS, paket darurat.">
+<meta name="description" content="nyx-project — CLI open source (MIT) untuk layanan seluler Indonesia. Modul bima (Tri/IOH) dan tsel (Telkomsel): kuota, katalog paket, beli via QRIS, poin, reward, voucher game.">
 <meta name="theme-color" content="#0b0a0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0a0f'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23e3a455' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <style>
@@ -262,11 +262,11 @@
     <span class="lbl">nyx.mjs · seluruh aplikasi dalam satu file</span>
     <p class="stats" id="code-stats">memuat kode…</p>
     <div class="kodewrap">
-      <button class="mini" data-copy-pre>salin semua</button>
-      <pre class="full" id="full-code" data-src="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx.mjs">// memuat…</pre>
+      <button class="mini" data-copy-pre="full-code">salin semua</button>
+      <pre class="full" id="full-code" data-src="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx.mjs" data-stats="code-stats">// memuat…</pre>
     </div>
     <p class="src-links">
-      <a href="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx.mjs" download>unduh nyx.mjs (64 KB)</a>
+      <a href="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx.mjs" download>unduh nyx.mjs (100 KB)</a>
       <a href="https://github.com/Akwds01/nyx-project/blob/main/dist/nyx.mjs">lihat di GitHub</a>
       <a href="./kode.html">file lainnya</a>
     </p>
@@ -274,6 +274,45 @@
     <p class="note">
       Isi di atas sama persis dengan file yang dipakai installer: library API, mode interaktif, kredit, semua perintah.
       Simpan sebagai <code>nyx.mjs</code> lalu jalankan <code>node nyx.mjs</code>.
+    </p>
+
+    <span class="lbl" style="margin-top:38px">nyx-tsel.mjs · hanya Telkomsel, tanpa kode bima</span>
+    <p class="stats" id="tsel-code-stats">memuat kode…</p>
+    <div class="kodewrap">
+      <button class="mini" data-copy-pre="tsel-code">salin semua</button>
+      <pre class="full" id="tsel-code" data-src="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-tsel.mjs" data-stats="tsel-code-stats">// memuat…</pre>
+    </div>
+    <p class="src-links">
+      <a href="https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-tsel.mjs" download>unduh nyx-tsel.mjs (40 KB)</a>
+      <a href="https://gist.github.com/Akwds01/6eea70b15ee824481339c5afd710ba8f">gist</a>
+      <a href="https://github.com/Akwds01/nyx-project/blob/main/cli-tsel.mjs">sumber CLI</a>
+    </p>
+  </div>
+</section>
+
+<section id="file">
+  <div class="wrap reveal">
+    <h2>Satu file per modul</h2>
+    <p>
+      Tiap modul punya berkasnya sendiri. Kalau cuma butuh Telkomsel, tidak perlu ikut
+      membawa kode Tri. Aturan pemisahan ini ditulis di
+      <a href="https://github.com/Akwds01/nyx-project/blob/main/CONTRIBUTING.md#struktur-satu-modul-satu-berkas">CONTRIBUTING.md</a>.
+    </p>
+    <table>
+      <thead><tr><th>berkas</th><th>isi</th><th>ukuran</th></tr></thead>
+      <tbody>
+        <tr><td><code>dist/nyx.mjs</code></td><td>bima + tsel + menu pilih modul</td><td>100 KB</td></tr>
+        <tr><td><code>dist/nyx-tsel.mjs</code></td><td>khusus Telkomsel, mandiri</td><td>40 KB</td></tr>
+      </tbody>
+    </table>
+
+    <span class="lbl">pakai yang tsel saja</span>
+    <pre><span class="pp">$</span> curl -fsSL https://raw.githubusercontent.com/Akwds01/nyx-project/main/dist/nyx-tsel.mjs -o nyx-tsel.mjs
+<span class="pp">$</span> node nyx-tsel.mjs status</pre>
+
+    <p class="note">
+      Tanpa argumen, berkas itu langsung membuka menu: login OTP, ringkasan akun, paket,
+      tagihan QRIS, poin, katalog reward, voucher game.
     </p>
   </div>
 </section>
@@ -308,6 +347,23 @@
         <tr><td><code>nyx about</code></td><td>Kredit proyek dan tautan kontak</td></tr>
       </tbody>
     </table>
+    <span class="lbl" style="margin-top:34px">modul tsel (Telkomsel)</span>
+    <table>
+      <thead><tr><th>perintah</th><th>fungsi</th></tr></thead>
+      <tbody>
+        <tr><td><code>nyx tsel login &lt;nomor&gt;</code></td><td>Kirim OTP lewat CIAM</td></tr>
+        <tr><td><code>nyx tsel verify &lt;otp&gt;</code></td><td>Tukar OTP jadi sesi</td></tr>
+        <tr><td><code>nyx tsel status</code></td><td>Pulsa, masa aktif, poin, kuota per bucket</td></tr>
+        <tr><td><code>nyx tsel paket</code></td><td>Penawaran paket dan harganya</td></tr>
+        <tr><td><code>nyx tsel beli &lt;id&gt; qris</code></td><td>Tagihan QRIS, berlaku 30 menit</td></tr>
+        <tr><td><code>nyx tsel profil</code></td><td>Brand, paket, masa aktif, PUK (disamarkan)</td></tr>
+        <tr><td><code>nyx tsel poin</code></td><td>Telkomsel Poin dan mutasinya</td></tr>
+        <tr><td><code>nyx tsel reward --maks 12000</code></td><td>Katalog reward yang terjangkau</td></tr>
+        <tr><td><code>nyx tsel voucher</code></td><td>13 voucher fisik</td></tr>
+        <tr><td><code>nyx tsel game</code></td><td>75 game top-up</td></tr>
+      </tbody>
+    </table>
+
   </div>
 </section>
 
@@ -316,7 +372,7 @@
     <h2>Modul</h2>
     <ul class="fitur">
       <li><span class="k">bima · aktif</span><p>Tri / IOH. Cek kuota, katalog, QRIS, paket darurat, poin BonsTri, promo personal.</p></li>
-      <li><span class="k">tsel · baru</span><p>Telkomsel / MyTelkomsel. Login OTP sudah jalan: <code>status</code>, <code>paket</code>, <code>detail</code>. Beli belum diuji.</p></li>
+      <li><span class="k">tsel · aktif</span><p>Telkomsel / MyTelkomsel. Login OTP, kartu akun, paket, poin, reward, voucher, dan pembelian QRIS yang sudah diuji dengan uang sungguhan.</p></li>
       <li><span class="k">im3 · rencana</span><p>Endpoint myIM3 sudah dipetakan, menyusul sebagai modul terpisah.</p></li>
     </ul>
   </div>
@@ -414,22 +470,24 @@
     }
     return out + esc(src.slice(last));
   }
-  var pre = document.getElementById('full-code');
-  var stats = document.getElementById('code-stats');
-  fetch(pre.dataset.src, { cache: 'no-store' })
-    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-    .then(function(t){
-      pre.dataset.plain = t;
-      pre.innerHTML = hl(t);
-      var n = t.split('\n').length;
-      stats.textContent = n + ' baris · ' + (t.length / 1024).toFixed(1) + ' KB · utuh, tanpa dipotong';
-    })
-    .catch(function(){
-      pre.textContent = '// gagal memuat kode di sini.\n// pakai tautan unduh di bawah atau buka GitHub.';
-      stats.textContent = 'kode tidak dapat dimuat';
-    });
+  function muat(pre){
+    var stats = document.getElementById(pre.dataset.stats || '');
+    fetch(pre.dataset.src, { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function(t){
+        pre.dataset.plain = t;
+        pre.innerHTML = hl(t);
+        if (stats) stats.textContent = t.split('\n').length + ' baris · ' + (t.length / 1024).toFixed(1) + ' KB · utuh, tanpa dipotong';
+      })
+      .catch(function(){
+        pre.textContent = '// gagal memuat kode di sini.\n// pakai tautan unduh di bawah atau buka GitHub.';
+        if (stats) stats.textContent = 'kode tidak dapat dimuat';
+      });
+  }
+  document.querySelectorAll('pre[data-src]').forEach(muat);
   document.querySelectorAll('[data-copy-pre]').forEach(function(b){
     b.addEventListener('click', function(){
+      var pre = document.getElementById(b.dataset.copyPre) || document.querySelector('pre[data-src]');
       var text = pre.dataset.plain || pre.textContent;
       function done(){ b.textContent = 'tersalin'; b.classList.add('done'); setTimeout(function(){ b.textContent = 'salin semua'; b.classList.remove('done'); }, 2200); }
       if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
