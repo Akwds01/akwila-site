@@ -26,7 +26,7 @@
 <header class="hero"><div class="mx-auto max-w-6xl px-5">
   <div class="grid lg:grid-cols-12 gap-10 items-end">
     <div class="lg:col-span-7">
-      <p class="kicker fade-up" data-delay="0">modul ytm · 891 baris · 35,5 KB</p>
+      <p class="kicker fade-up" data-delay="0">modul ytm · 966 baris · 38,6 KB</p>
       <h1 class="fade-up" data-delay=".06">Cari lagu, <em>tanpa aplikasi</em>.</h1>
       <p class="lede fade-up" data-delay=".12">YouTube Music lewat terminal. Lima filter pencarian, lirik, halaman artis dengan bio dan tujuh rak, album dengan tracklist, plus tangga harian. Metadata dan tautan saja, tanpa unduh.</p>
       <div class="flex flex-wrap gap-3 fade-up" data-delay=".18"><a class="btn solid" href="#pasang">pasang<span class="arw">→</span></a><a class="btn" href="#kode">lihat kode<span class="arw">→</span></a></div>
@@ -58,7 +58,7 @@
 </div></section>
 <section><div class="mx-auto max-w-6xl px-5 fade-up">
   <div class="sec-head"><span class="sec-num">02</span><div><h2 class="sec-title">Perintah</h2></div></div>
-  <div class="cmds stagger"><div class="cmd"><code>cari &lt;kata&gt;</code><span>Pencarian lagu: judul, artis, album, pemutaran</span></div><div class="cmd"><code>--jenis</code><span>Filter: lagu, video, album, artis, playlist</span></div><div class="cmd"><code>lirik &lt;videoId&gt;</code><span>Lirik lengkap dari tab Lirik</span></div><div class="cmd"><code>artis &lt;nama&gt;</code><span>Bio, lagu teratas, album, single, playlist</span></div><div class="cmd"><code>album &lt;judul&gt;</code><span>Daftar lagu + durasi + jumlah pemutaran</span></div><div class="cmd"><code>lagu &lt;videoId&gt;</code><span>Detail satu lagu beserta tautan</span></div><div class="cmd"><code>diskografi &lt;nama&gt;</code><span>Semua album dan single artis, bisa 50+ rilis</span></div><div class="cmd"><code>playlist &lt;id|url&gt;</code><span>Seluruh isi playlist, sampai 100 lagu</span></div><div class="cmd"><code>jelajah</code><span>Rilisan baru, genre, trending, video musik</span></div><div class="cmd"><code>genre [nama]</code><span>27 suasana/genre, atau isi satu genre</span></div><div class="cmd"><code>baru</code><span>Rilis baru: album, single, video musik</span></div><div class="cmd"><code>terkait &lt;id&gt;</code><span>Lagu terkait, playlist, artis serupa</span></div><div class="cmd"><code>mix &lt;id&gt;</code><span>Radio 50 lagu dari satu lagu</span></div><div class="cmd"><code>saran &lt;kata&gt;</code><span>Saran pencarian saat mengetik</span></div><div class="cmd"><code>tangga</code><span>Tangga lagu dari halaman charts</span></div><div class="cmd"><code>--json / --maks N</code><span>Keluaran mentah, batas hasil</span></div></div>
+  <div class="cmds stagger"><div class="cmd"><code>cari &lt;kata&gt;</code><span>Pencarian lagu: judul, artis, album, pemutaran</span></div><div class="cmd"><code>--jenis</code><span>Filter: lagu, video, album, artis, playlist</span></div><div class="cmd"><code>lirik &lt;videoId&gt;</code><span>Lirik lengkap dari tab Lirik</span></div><div class="cmd"><code>artis &lt;nama&gt;</code><span>Bio, lagu teratas, album, single, playlist</span></div><div class="cmd"><code>album &lt;judul&gt;</code><span>Daftar lagu + durasi + jumlah pemutaran</span></div><div class="cmd"><code>lagu &lt;videoId&gt;</code><span>Detail satu lagu beserta tautan</span></div><div class="cmd"><code>diskografi &lt;nama&gt;</code><span>Semua album dan single artis, bisa 50+ rilis</span></div><div class="cmd"><code>playlist &lt;id|url&gt;</code><span>Seluruh isi playlist, sampai 100 lagu</span></div><div class="cmd"><code>jelajah</code><span>Rilisan baru, genre, trending, video musik</span></div><div class="cmd"><code>beranda</code><span>Rak beranda umum tanpa login</span></div><div class="cmd"><code>video &lt;nama&gt;</code><span>Semua video musik artis, sampai 100</span></div><div class="cmd"><code>genre [nama]</code><span>27 suasana/genre, atau isi satu genre</span></div><div class="cmd"><code>baru</code><span>Rilis baru: album, single, video musik</span></div><div class="cmd"><code>terkait &lt;id&gt;</code><span>Lagu terkait, playlist, artis serupa</span></div><div class="cmd"><code>mix &lt;id&gt;</code><span>Radio 50 lagu dari satu lagu</span></div><div class="cmd"><code>saran &lt;kata&gt;</code><span>Saran pencarian saat mengetik</span></div><div class="cmd"><code>tangga</code><span>Tangga lagu dari halaman charts</span></div><div class="cmd"><code>--json / --maks N</code><span>Keluaran mentah, batas hasil</span></div></div>
 </div></section>
 <section><div class="mx-auto max-w-6xl px-5 fade-up">
   <div class="sec-head"><span class="sec-num">03</span><div><h2 class="sec-title">Contoh keluaran</h2><p class="sec-sub">Diambil dari respons server sungguhan, bukan contoh karangan.</p></div></div>
@@ -105,6 +105,12 @@
  77 lagu
   1. Work Lofi                11.55.00
   2. Fresh Morning            24.01.44
+
+<span class="p">$</span> node nyx-ytm.mjs video tulus --maks 3
+ Tulus · 40 video
+  1. Teh Hijau      3.48
+  2. Jatuh Suka     3.58
+  3. Monokrom       3.39
 
 <span class="p">$</span> node nyx-ytm.mjs genre
   Bepergian   Fokus      Gaming   ... 27 pilihan
