@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wa-audiosticker — akwila.my.id</title>
+<meta name="description" content="Kirim audio atau video ke bot, hasilnya stiker .webp dengan suara asli. Ikon speaker dan waveform muncul di WhatsApp. Ada jalur cadangan kalau pengunduh utama kena limit.">
+<meta name="theme-color" content="#0b0e10">
+<style>
+  :root{--bg:#0b0e10;--panel:#12161a;--line:#242c33;--fg:#e6edf3;--muted:#8b98a5;
+        --accent:#7ce38f;--accent-dim:#2f6b3d;
+        --mono:ui-monospace,SFMono-Regular,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{padding:46px 0 26px}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .mark{width:36px;height:36px;border:1px solid var(--accent-dim);border-radius:9px;display:grid;place-items:center;
+        font-family:var(--mono);font-weight:700;color:var(--accent)}
+  .brand b{font-family:var(--mono);letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+  .brand span{color:var(--muted);font-size:13px}
+  h1{font-size:clamp(22px,4.6vw,30px);margin:0 0 12px;font-weight:600}
+  .lead{color:var(--muted);max-width:60ch;margin:0}
+  .badges{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid var(--accent-dim);border-radius:5px;padding:2px 7px}
+  .chip.dim{color:var(--muted);border-color:var(--line)}
+  h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+     margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  section{padding:30px 0}
+  .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+  pre.snip{margin:0;background:#0d1114;border:1px solid var(--line);border-radius:9px;padding:13px 14px;
+           font-family:var(--mono);font-size:12px;line-height:1.65;color:#cfe8d4;overflow:auto}
+  pre.snip .c{color:#6f7d8a} pre.snip .k{color:#8fc8ff} pre.snip .s{color:#e8c468} pre.snip .p{color:var(--accent)}
+  .kodewrap{position:relative}
+  .kodewrap .mini{position:absolute;top:7px;right:7px;font-family:var(--mono);font-size:10.5px;
+    padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:#161b20;color:var(--muted);cursor:pointer}
+  .kodewrap .mini.done{color:var(--accent);border-color:var(--accent-dim)}
+  .src-links{font-family:var(--mono);font-size:12px;color:var(--muted);margin:8px 0 0}
+  footer{padding:24px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">A</div>
+      <div><b>wa-audiosticker</b><br><span><a href="./">&larr; semua proyek</a></span></div>
+    </div>
+    <h1>Stiker WhatsApp yang bersuara, bukan cuma gambar diam.</h1>
+    <p class="lead">Kirim audio atau video ke bot, hasilnya stiker .webp dengan suara asli. Ikon speaker dan waveform muncul di WhatsApp. Ada jalur cadangan kalau pengunduh utama kena limit.</p>
+    <div class="badges"><span class="chip">aktif</span><span class="chip dim">MIT</span><span class="chip dim">Baileys</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Pasang</h2>
+    <pre class="snip"><span class="c"># 1. clone &amp; pasang</span>
+<span class="p">$</span> git clone https://github.com/Akwds01/wa-audiosticker
+<span class="p">$</span> cd wa-audiosticker &amp;&amp; npm install
+<span class="p">$</span> node main.js        <span class="c"># scan QR sekali</span>
+
+<span class="c"># 2. pakai di WhatsApp</span>
+<span class="p">&gt;</span> .as &lt;url-video&gt;
+<span class="p">&gt;</span> .as   <span class="c">(balas audio/video yang mau dijadikan stiker)</span></pre>
+    <p class="src-links"><a href="https://github.com/Akwds01/wa-audiosticker">repo</a> · butuh Node 18+ dan ffmpeg</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kode sumber</h2>
+    <span class="lbl">features/audiosticker-native.js · EXIF stiker</span>
+    <div class="kodewrap"><button class="mini" data-copy-pre>salin</button><pre class="snip"><span class="k">async function</span> addExif(webpBuf) {
+  <span class="k">try</span> {
+    <span class="k">const</span> img = <span class="k">new</span> webpmux.Image();
+    <span class="k">await</span> img.load(webpBuf);
+    <span class="k">const</span> st = getSticker();
+    <span class="k">const</span> json = {
+      <span class="s">"sticker-pack-id"</span>: randomBytes(32).toString(<span class="s">"hex"</span>),
+      <span class="s">"sticker-pack-name"</span>: st.pack,
+      <span class="s">"sticker-pack-publisher"</span>: st.author,
+      emojis: [<span class="s">""</span>],
+    };
+    <span class="c">// 22 byte header EXIF + payload JSON</span>
+    <span class="k">const</span> exif = Buffer.concat([exifAttr, jsonBuffer]);
+    exif.writeUIntLE(jsonBuffer.length, 14, 4);
+    img.exif = exif;
+    <span class="k">return await</span> img.save(<span class="k">null</span>);
+  } <span class="k">catch</span> {
+    <span class="k">return</span> webpBuf;  <span class="c">// gagal exif → teruskan tanpa exif</span>
+  }
+}</pre></div>
+    <p class="src-links"><a href="./src/audiosticker-native.js" download>unduh file lengkap (12 KB)</a> · <a href="https://github.com/Akwds01/wa-audiosticker/blob/main/features/audiosticker-native.js">GitHub</a> · <a href="./kode.html#audiosticker-native-js">semua file</a></p>
+  </div>
+</section>
+
+<footer><div class="wrap"><a href="./">Beranda</a> · <a href="./kode.html">Semua kode</a> · <a href="https://github.com/Akwds01">GitHub</a></div></footer>
+<script>
+document.querySelectorAll('[data-copy-pre]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var text = b.parentElement.querySelector('pre').innerText;
+    function done(){ b.textContent='tersalin'; b.classList.add('done'); setTimeout(function(){ b.textContent='salin'; b.classList.remove('done'); },2000); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
+    function fb(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy');done();}catch(e){} document.body.removeChild(ta); }
+  });
+});
+</script>
+</body>
+</html>

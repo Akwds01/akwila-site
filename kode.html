@@ -59,8 +59,108 @@
 </header>
 <main>
   <div class="wrap">
-    <h2>5 file</h2>
+    <h2>6 file</h2>
     
+    <article class="file" id="nyx-mjs">
+      <div class="fhead">
+        <div>
+          <span class="proj">nyx-project</span>
+          <h3>dist/nyx.mjs — bundel 1 file</h3>
+          <p>Seluruh CLI dalam satu file tanpa dependency. Unduh, jalankan <code>node nyx.mjs</code>, selesai.</p>
+        </div>
+        <div class="acts">
+          <button class="btn copy" data-src="src/nyx.mjs">salin</button>
+          <a class="btn dl" href="src/nyx.mjs" download>unduh</a>
+          <a class="btn" href="https://github.com/Akwds01/nyx-project/blob/main/dist/nyx.mjs">GitHub</a>
+        </div>
+      </div>
+      <p class="stats">1494 baris · 64.2 KB</p>
+      <details>
+        <summary>lihat kode (80 baris pertama)</summary>
+        <pre class="code">#!/usr/bin/env node
+// NYX PROJECT — terminal toolkit · modul bima (Tri/IOH)
+// Author: Akwila Dimas · https://github.com/Akwds01
+// Telegram: https://t.me/nyx_projectss · WhatsApp: https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y
+// Sumber: vermaysha/bima-plus · 0xtbug/telbot · Najihh/EnQuota · gist myIM3 (ayashiiiyo)
+// License: MIT (2026, Akwila Dimas) — bebas dipakai/diubah/dibagikan dengan notice
+// File tunggal hasil build dari cli.mjs + lib/{bima,ui,brand}.mjs
+import readline from &#x27;node:readline/promises&#x27;;
+// NYX PROJECT — terminal toolkit (modul: bima / Tri-IOH)
+// Author  : Akwila Dimas
+// GitHub  : https://github.com/Akwds01
+// Telegram: https://t.me/nyx_projectss   ·   https://t.me/NYX_PROJECTS
+// WhatsApp: https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y
+// Sumber / referensi:
+//   - https://github.com/vermaysha/bima-plus
+//   - https://github.com/0xtbug/telbot
+//   - https://github.com/Najihh/EnQuota
+//   - https://gist.github.com/ayashiiiyo/e2561dddd66e1259a17b3eac28c47b55 (myIM3)
+// Detail di CLI: `nyx about`  ·  link: `nyx links`
+// License : MIT (2026, Akwila Dimas)
+// Bima+ (Tri / IOH) API client — Node 18+, tanpa dependency.
+// Bagian dari bima-cli. Semua endpoint &amp; resep terdokumentasi di README.md / FINDINGS.md.
+import crypto from &#x27;node:crypto&#x27;;
+import fs from &#x27;node:fs&#x27;;
+import os from &#x27;node:os&#x27;;
+import path from &#x27;node:path&#x27;;
+
+/* ------------------------------------------------------------------ config */
+
+export const BASE_URL = process.env.BIMA_BASE_URL || &#x27;https://bimaplus-api.ioh.co.id/api/v2&#x27;;
+export const APP_VERSION = process.env.BIMA_APP_VERSION || &#x27;5.18.0&#x27;;
+export const CHANNEL = process.env.BIMA_CHANNEL || &#x27;BIMA&#x27;;   // app = BIMA, web = PORTAL
+const OS = process.env.BIMA_OS || &#x27;Android&#x27;;
+const LANGUAGE = &#x27;ID&#x27;;
+const SERVICE_KEY = &#x27;FPi7ZP3Jy8Uv3KBd4QeG&#x27;;
+const HDR_AUTHORIZATION = &#x27;642d1cc69d90666962726e&#x27;;
+const AES_KEY = &#x27;A9$gT#2vXp!qW7LmZ@e4Ky8Nb3Hj5Uq9&#x27;;
+const AES_IV = &#x27;Rx4Cm9Pn2Vf8Kt6B&#x27;;
+const TIMEOUT_MS = Number(process.env.BIMA_TIMEOUT_MS || 30000);
+
+// Penyimpanan: ~/.nyx (brand baru), dengan fallback ke ~/.bima untuk instalasi lama.
+const NYX_DIR = path.join(os.homedir(), &#x27;.nyx&#x27;);
+const LEGACY_DIR = path.join(os.homedir(), &#x27;.bima&#x27;);
+const pilihSession = () =&gt; {
+  if (process.env.BIMA_SESSION) return process.env.BIMA_SESSION;
+  for (const f of [path.join(NYX_DIR, &#x27;session.json&#x27;), path.join(LEGACY_DIR, &#x27;session.json&#x27;)]) {
+    try { if (fs.existsSync(f)) return f; } catch {}
+  }
+  return path.join(NYX_DIR, &#x27;session.json&#x27;);
+};
+export const SESSION_PATH = pilihSession();
+export const categoryCachePath = (msisdn) =&gt;
+  path.join(path.dirname(SESSION_PATH), `categories${msisdn ? &#x27;-&#x27; + String(msisdn) : &#x27;&#x27;}.json`);
+
+const DEVICE_ID_PATH = path.join(path.dirname(SESSION_PATH), &#x27;device.id&#x27;);
+/** Device ID acak per instalasi (bukan kredensial; bisa di-set via BIMA_DEVICE_ID). */
+const resolveDeviceId = () =&gt; {
+  if (process.env.BIMA_DEVICE_ID) return process.env.BIMA_DEVICE_ID;
+  try { const t = fs.readFileSync(DEVICE_ID_PATH, &#x27;utf8&#x27;).trim(); if (/^[0-9a-f]{32}$/i.test(t)) return t; } catch {}
+  const id = crypto.randomBytes(16).toString(&#x27;hex&#x27;);
+  try {
+    fs.mkdirSync(path.dirname(DEVICE_ID_PATH), { recursive: true });
+    fs.writeFileSync(DEVICE_ID_PATH, id, { mode: 0o600 });
+  } catch {}
+  return id;
+};
+
+export const ENDPOINTS = Object.freeze({
+  guest: &#x27;/token/guest/v1&#x27;,
+  sendOtp: &#x27;/otp/send/v1&#x27;,
+  validateOtp: &#x27;/otp/validate/v2&#x27;,
+  profile: &#x27;/profile/get&#x27;,
+  dashboard: &#x27;/dashboard/get/v4&#x27;,
+  customerProfile: &#x27;/customerprofile/get&#x27;,
+  subscriberType: &#x27;/subscriber/gettype/v1&#x27;,
+  categories: &#x27;/appinit/all/categories&#x27;,
+  packageList: &#x27;/packages/getpackagelist?catid=&#x27;,
+  categoryTree: &#x27;/appinit/all/categories&#x27;,
+  packageDetail: &#x27;/packages/getpackage&#x27;,
+  personalize: &#x27;/personalization/packs&#x27;,</pre>
+        <p class="stats">… 1414 baris lagi. Klik unduh untuk versi utuh.</p>
+      </details>
+    </article>
+
     <article class="file" id="bima-mjs">
       <div class="fhead">
         <div>
