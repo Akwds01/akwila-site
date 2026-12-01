@@ -105,9 +105,9 @@
 
     <h1>Kelola paket &amp; kuota<br><span class="dim">langsung dari terminal.</span></h1>
     <p class="lead">
-      CLI tanpa dependency untuk layanan seluler. Modul pertama <b>bima</b> (Tri / IOH):
-      cek pulsa &amp; kuota, telusuri 106 subkategori paket, beli lewat QRIS,
-      hingga paket darurat saat pulsa mepet — semua dari satu perintah.
+      Satu perintah di terminal, bukan buka aplikasi lalu klik tiga menu.
+      Modul <b>bima</b> sudah jalan untuk nomor Tri: cek pulsa, lihat sisa kuota tiap paket,
+      cari paket di 106 subkategori, bayar lewat QRIS kalau memang mau beli.
     </p>
 
     <div class="badges">
@@ -151,7 +151,7 @@
 <span class="prompt">$</span> cd nyx-project &amp;&amp; node build.mjs
 <span class="prompt">$</span> node dist/nyx.mjs status</pre>
     </div>
-    <p class="note">Installer menulis aplikasi ke <code>~/.nyx/nyx.mjs</code> (Windows: <code>%LOCALAPPDATA%\NYX</code>) dan membuat perintah <b>nyx</b> beserta alias <b>nusa</b>, <b>bima</b>, <b>tri</b>. Tidak butuh root maupun npm.</p>
+    <p class="note">Installer menaruh aplikasi di <code>~/.nyx/nyx.mjs</code> (Windows: <code>%LOCALAPPDATA%\NYX</code>) dan membuat empat perintah: <b>nyx</b>, <b>nusa</b>, <b>bima</b>, <b>tri</b>. Tidak perlu root, tidak perlu npm.</p>
   </div>
 </section>
 
@@ -162,32 +162,32 @@
       <div class="card">
         <span class="tag">status</span>
         <h3>Kartu ringkasan</h3>
-        <p>Pulsa, masa aktif &amp; tenggang, total kuota, rincian per paket dengan sisa/total, poin BonsTri, peringatan pinjaman darurat.</p>
+        <p>Pulsa, masa aktif, sisa kuota tiap paket, poin BonsTri, dan peringatan kalau ada pinjaman darurat yang belum lunas.</p>
       </div>
       <div class="card">
         <span class="tag">kategori</span>
         <h3>Katalog 106 subkategori</h3>
-        <p>Happy Harian, Happy Bulanan, ISTIMEWA, Happy 5G, AlwaysOn, roaming 19 negara, Tri Ibadah — lengkap dengan jumlah paket per kategori.</p>
+        <p>Happy Harian, Happy Bulanan, ISTIMEWA, Happy 5G, AlwaysOn, roaming 19 negara. Jumlah paket tiap kategori dihitung sekali, lalu disimpan 24 jam.</p>
       </div>
       <div class="card">
         <span class="tag">promo</span>
         <h3>Penawaran personal</h3>
-        <p>Menarik diskon khusus nomor dari dua sumber: personalisasi dan CVM — termasuk paket "Pasti Murah" yang tak muncul di katalog biasa.</p>
+        <p>Dua sumber diskon per nomor: personalisasi dan CVM. Di situ paket "Pasti Murah" muncul, padahal katalog utamanya kosong.</p>
       </div>
       <div class="card">
         <span class="tag">beli</span>
         <h3>Beli via QRIS</h3>
-        <p>Pilih paket → konfirmasi → tagihan QRIS dibuat, link gambar QR langsung tampil. Berlaku 10 menit, tanpa potong pulsa kalau tak dibayar.</p>
+        <p>Pilih paket, konfirmasi, tagihan QRIS jadi dan link gambar QR langsung tampil. Berlaku 10 menit. Tidak dibayar, tidak ada potongan.</p>
       </div>
       <div class="card">
         <span class="tag">darurat</span>
         <h3>Paket darurat (SOS)</h3>
-        <p>Saat pulsa habis: 4 paket pinjaman kuota, aktif seketika, biaya ditagih menyusul.</p>
+        <p>Empat paket pinjaman kuota waktu pulsa habis. Aktif langsung, tagihannya menyusul.</p>
       </div>
       <div class="card">
         <span class="tag">menu</span>
         <h3>Mode interaktif</h3>
-        <p>Jalankan <code>nyx</code> tanpa argumen: banner, login OTP, lalu menu bernomor — tanpa perlu hafal perintah.</p>
+        <p>Jalankan <code>nyx</code> saja: banner, login OTP, lalu menu bernomor 1 sampai 11.</p>
       </div>
     </div>
   </div>
@@ -224,12 +224,12 @@
       <div class="card soon">
         <span class="tag">rencana</span>
         <h3>tsel — Telkomsel</h3>
-        <p>Client MyTelkomsel sudah diteliti; menunggu modul disambungkan.</p>
+        <p>Client MyTelkomsel sudah diteliti, tinggal disambungkan sebagai modul.</p>
       </div>
       <div class="card soon">
         <span class="tag">rencana</span>
         <h3>im3 — Indosat</h3>
-        <p>Endpoin myIM3 sudah dipetakan; menyusul sebagai modul terpisah.</p>
+        <p>Endpoint myIM3 sudah dipetakan, menyusul sebagai modul terpisah.</p>
       </div>
     </div>
   </div>
@@ -242,12 +242,12 @@
       <div class="card">
         <span class="tag">whatsapp bot</span>
         <h3>NYX Bot</h3>
-        <p>Bot WhatsApp pribadi: stiker bersuara, unduh media, kartu menu interaktif.</p>
+        <p>Bot WhatsApp pribadi. Stiker bersuara, unduh media, kartu menu interaktif.</p>
       </div>
       <div class="card">
         <span class="tag">open source</span>
         <h3>wa-audiosticker</h3>
-        <p>Konversi audio/video jadi stiker bersuara native WhatsApp.</p>
+        <p>Audio atau video jadi stiker bersuara native WhatsApp.</p>
       </div>
       <div class="card">
         <span class="tag">open source</span>
@@ -255,6 +255,24 @@
         <p>Kerangka bot WhatsApp berbasis Baileys.</p>
       </div>
     </div>
+  </div>
+</section>
+
+
+<section id="catatan">
+  <div class="wrap">
+    <h2>Catatan pembuat</h2>
+    <p style="color:var(--muted);max-width:62ch">
+      Saya bikin ini karena malas buka aplikasi cuma untuk cek sisa kuota. Awalnya skrip kecil
+      di Termux, lalu jadi CLI setelah ternyata endpoint-nya bisa dipanggil langsung.
+      Bagian yang paling lama bukan nulis kode, tapi membongkar APK untuk menemukan
+      enkripsi body dan urutan header.
+    </p>
+    <p style="color:var(--muted);max-width:62ch">
+      Saya masih pakai nomor sendiri, jadi kalau kamu menemukan endpoint yang belum tertangani
+      atau paket yang tidak muncul, buka issue di repo. Laporan dari operator atau wilayah lain
+      sangat membantu.
+    </p>
   </div>
 </section>
 
@@ -271,7 +289,7 @@
         <a class="btn" href="https://whatsapp.com/channel/0029VbEMMAQHbFUzKKOE5o0Y">WhatsApp</a>
       </div>
     </div>
-    <p class="note">Proyek ini memakai endpoint internal aplikasi operator, di luar ketentuan layanan resmi mereka. Gunakan dengan bijak — risiko pembatasan akun ditanggung pengguna. Lisensi MIT menutupi kode, bukan API operator.</p>
+    <p class="note">Proyek ini memakai endpoint internal aplikasi operator, bukan API resmi. Bisa berubah kapan saja, dan risikonya ada di akun masing-masing. Lisensi MIT hanya menutupi kode, bukan API-nya.</p>
   </div>
 </footer>
 
